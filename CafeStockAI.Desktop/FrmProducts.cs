@@ -4,11 +4,18 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
     private List<Product> products = new();
     private Guid? selectedId;
     private bool loaded;
+    private readonly System.Windows.Forms.Timer searchDelay = new() { Interval = 250 };
     private bool settingCategoryFilter;
     public FrmProducts()
     {
         InitializeComponent();
         ConfigureAppearance();
+        searchDelay.Tick += (_, _) =>
+        {
+            searchDelay.Stop();
+            RefreshGrid();
+        };
+        Disposed += (_, _) => searchDelay.Dispose();
         QuantityText.Setup(this);
         productSheet.ProductSelected += PopulateProduct;
         categoryFilter.SelectedIndexChanged += (_, _) =>
@@ -121,7 +128,11 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
     private void SaveButton_Click(object? sender, EventArgs e) => SaveProduct();
     private void DeleteButton_Click(object? sender, EventArgs e) => DeleteProduct();
     private void Grid_SelectionChanged(object? sender, EventArgs e) => SelectProduct();
-    private void Search_TextChanged(object? sender, EventArgs e) => RefreshGrid();
+    private void Search_TextChanged(object? sender, EventArgs e)
+    {
+        searchDelay.Stop();
+        searchDelay.Start();
+    }
     private void FrmProducts_Shown(object? sender, EventArgs e) => LoadProducts();
     public void RefreshData() => LoadProducts();
     internal void SearchProducts(string query)
@@ -164,6 +175,7 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
 
     private void RefreshGrid()
     {
+        searchDelay.Stop();
         string query = search.Text.Trim();
         string category = categoryFilter.SelectedItem as string ?? "Tüm kategoriler";
         grid.DataSource = products.Where(p => (category == "Tüm kategoriler" || (string.IsNullOrWhiteSpace(p.Category) ? "Kategorisiz" : p.Category) == category) && (p.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) || p.Code.Contains(query, StringComparison.OrdinalIgnoreCase) || p.Category.Contains(query, StringComparison.CurrentCultureIgnoreCase))).ToList();

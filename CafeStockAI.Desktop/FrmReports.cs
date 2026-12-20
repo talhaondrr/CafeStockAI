@@ -65,13 +65,14 @@ public partial class FrmReports : DevExpress.XtraEditors.XtraForm, IInventoryPag
         var rows = new List<ReportRow>();
         if (reportInput.SelectedIndex == 0)
         {
+            var balances = BranchStock.IndexBalances(data);
             var names = BranchStock.AllNames(data);
             if (data.Warehouses.Any(w => string.IsNullOrWhiteSpace(w.BranchName)))
                 names.Add("");
             foreach (var branch in names.Where(InBranch))
                 foreach (var product in products)
                 {
-                    decimal bar = BranchStock.Balance(data, product.Id, branch, "Bar"), depot = BranchStock.Balance(data, product.Id, branch, "Depo");
+                    decimal bar = balances.GetValueOrDefault((product.Id, branch, "Bar")), depot = balances.GetValueOrDefault((product.Id, branch, "Depo"));
                     rows.Add(new ReportRow { ProductId = product.Id, Ürün = product.DisplayName, Depo = branch == "" ? "Şubesiz eski kayıtlar" : branch, İşlem = "Güncel stok", Bar = bar, DepoMiktar = depot, Miktar = bar + depot, Birim = product.UnitDisplay, Açıklama = bar + depot <= product.MinimumStock ? "Kritik stok" : "Normal" });
                 }
         }

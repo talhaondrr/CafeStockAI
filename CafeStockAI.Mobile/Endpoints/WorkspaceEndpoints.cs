@@ -23,11 +23,15 @@ internal static class WorkspaceEndpoints
             var counts = a.Inventory.Counts.Where(v => v.BranchName == "Elazığ" && (MobileWorkspace.Approver(person) || v.Operator == person.Name)).OrderByDescending(v => v.Date).Take(100).Select(v => new { v.Id, v.Date, v.Operator, v.Status, v.Reviewer, v.ReviewNote, v.ReviewedAt, area = CountApproval.Area(v), lines = v.Lines.Select(l => new { l.ProductId, name = a.Products.FirstOrDefault(p => p.Id == l.ProductId)?.Name ?? "Kaldırılmış ürün", unit = a.Products.FirstOrDefault(p => p.Id == l.ProductId)?.Unit ?? "", l.BarExpected, l.DepotExpected, l.BarCounted, l.DepotCounted }) });
             var areas = a.Inventory.Warehouses.ToDictionary(w => w.Id, w => w.StockArea);
             var movements = MobileWorkspace.Movement(person) ? a.Inventory.Movements.OrderByDescending(m => m.Date).Take(100).Select(m => new { m.Id, m.Date, m.Type, m.Quantity, m.Note, area = areas.GetValueOrDefault(m.WarehouseId, ""), name = a.Products.FirstOrDefault(p => p.Id == m.ProductId)?.Name ?? "Kaldırılmış ürün" }).ToArray() : [];
+            var forecasts = MobileWorkspace.Approver(person)
+                ? DemandModel.TrainAll(a.Inventory, stocks.Select(p => p.Id), "Elazığ",
+                    sampleData: c.RequestServices.GetRequiredService<IInventoryPersistence>() is DemoPersistence)
+                : new Dictionary<Guid, Forecast?>();
             var analysis = MobileWorkspace.Approver(person)
                 ? stocks.Select(p =>
                 {
                     decimal stock = p.bar + p.depot;
-                    var forecast = DemandModel.Train(a.Inventory, p.Id, "Elazığ", sampleData: c.RequestServices.GetRequiredService<IInventoryPersistence>() is DemoPersistence);
+                    var forecast = forecasts[p.Id];
                     var plan = PurchasePlan.Create(p.Unit, stock, p.MinimumStock, forecast);
                     return new
                     {

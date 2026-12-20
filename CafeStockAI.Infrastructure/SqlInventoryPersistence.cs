@@ -39,7 +39,7 @@ public sealed class SqlInventoryPersistence(Func<CafeStockDbContext> factory) : 
         var branches = db.Set<D.Branch>().Where(b => b.IsActive).AsNoTracking().ToList();
         var names = branches.ToDictionary(b => b.Id, b => b.Name);
         var roles = db.Set<D.Role>().AsNoTracking().ToDictionary(r => r.Id, r => r.Name);
-        var assigned = db.Set<D.EmployeeBranch>().AsNoTracking().ToList();
+        var assigned = db.Set<D.EmployeeBranch>().AsNoTracking().ToList().ToLookup(a => a.EmployeeId);
         var data = new M.InventoryData
         {
             BranchRegistryInitialized = true,
@@ -51,11 +51,11 @@ public sealed class SqlInventoryPersistence(Func<CafeStockDbContext> factory) : 
             },
             Branches = branches.Select(b => new M.Branch { Id = b.Id, Code = b.Code, Name = b.Name, Address = b.Address }).ToList()
         };
-        data.Employees = db.Set<D.Employee>().Where(e => includeInactive || e.IsActive).AsNoTracking().ToList().Select(e => new M.Employee { Id = e.Id, IsActive = e.IsActive, Name = e.Name, Role = roles[e.RoleId], Phone = e.Phone, HireDate = e.HireDate, Branches = assigned.Where(a => a.EmployeeId == e.Id).Select(a => names[a.BranchId]).DefaultIfEmpty("Elazığ").ToList() }).ToList();
+        data.Employees = db.Set<D.Employee>().Where(e => includeInactive || e.IsActive).AsNoTracking().ToList().Select(e => new M.Employee { Id = e.Id, IsActive = e.IsActive, Name = e.Name, Role = roles[e.RoleId], Phone = e.Phone, HireDate = e.HireDate, Branches = assigned[e.Id].Select(a => names[a.BranchId]).DefaultIfEmpty("Elazığ").ToList() }).ToList();
         data.Warehouses = db.StockAreas.AsNoTracking().ToList().Select(a => new M.Warehouse { Id = a.Id, BranchName = names[a.BranchId], StockArea = a.Area == D.StockAreaKind.Bar ? "Bar" : "Depo", Name = a.Name, Code = a.Code, Location = a.Location }).ToList();
         data.Movements = db.StockMovements.AsNoTracking().ToList().Select(m => new M.StockMovement { Id = m.Id, ProductId = m.ProductId, WarehouseId = m.AreaId, Date = m.OccurredAt, Type = m.Type, Quantity = m.Quantity, Note = m.Note, ActorId = m.ActorId, CountId = m.CountId }).ToList();
-        var lines = db.Set<D.StockCountLine>().AsNoTracking().ToList();
-        data.Counts = db.Set<D.StockCount>().AsNoTracking().ToList().Select(c => new M.StockCount { Id = c.Id, WarehouseId = c.SourceWarehouseId, BranchName = names[c.BranchId], Date = c.SubmittedAt, Operator = c.SubmittedName, Status = c.Status == D.CountStatus.Pending ? "Onay bekliyor" : c.Status == D.CountStatus.Approved ? "Onaylandı" : "Reddedildi", Reviewer = c.ReviewedName, ReviewedAt = c.ReviewedAt, ReviewNote = c.ReviewNote, Lines = lines.Where(l => l.CountId == c.Id).Select(l => new M.CountLine { ProductId = l.ProductId, Expected = l.Expected, Counted = l.Counted, BarExpected = l.ExpectedBar, BarCounted = l.CountedBar, DepotExpected = l.ExpectedDepot, DepotCounted = l.CountedDepot }).ToList() }).ToList();
+        var lines = db.Set<D.StockCountLine>().AsNoTracking().ToList().ToLookup(l => l.CountId);
+        data.Counts = db.Set<D.StockCount>().AsNoTracking().ToList().Select(c => new M.StockCount { Id = c.Id, WarehouseId = c.SourceWarehouseId, BranchName = names[c.BranchId], Date = c.SubmittedAt, Operator = c.SubmittedName, Status = c.Status == D.CountStatus.Pending ? "Onay bekliyor" : c.Status == D.CountStatus.Approved ? "Onaylandı" : "Reddedildi", Reviewer = c.ReviewedName, ReviewedAt = c.ReviewedAt, ReviewNote = c.ReviewNote, Lines = lines[c.Id].Select(l => new M.CountLine { ProductId = l.ProductId, Expected = l.Expected, Counted = l.Counted, BarExpected = l.ExpectedBar, BarCounted = l.CountedBar, DepotExpected = l.ExpectedDepot, DepotCounted = l.CountedDepot }).ToList() }).ToList();
         return data;
     }
 

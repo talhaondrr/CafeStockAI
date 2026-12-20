@@ -70,6 +70,21 @@ public static class DemandModel
         var today = DateTime.Today;
         var areas = data.Warehouses.Where(w => w.BranchName == branch).Select(w => w.Id).ToHashSet();
         var exits = data.Movements.Where(m => m.ProductId == product && areas.Contains(m.WarehouseId) && m.Type == "Çıkış" && m.Quantity < 0 && m.Date.Date < today && (sampleData is null || IsExample(m) == sampleData)).ToList();
+        return TrainExits(exits, today);
+    }
+
+    public static IReadOnlyDictionary<Guid, Forecast?> TrainAll(InventoryData data, IEnumerable<Guid> products, string branch, bool? sampleData = null)
+    {
+        var today = DateTime.Today;
+        var areas = data.Warehouses.Where(w => w.BranchName == branch).Select(w => w.Id).ToHashSet();
+        var exits = data.Movements.Where(m => areas.Contains(m.WarehouseId) && m.Type == "Çıkış"
+            && m.Quantity < 0 && m.Date.Date < today && (sampleData is null || IsExample(m) == sampleData))
+            .ToLookup(m => m.ProductId);
+        return products.Distinct().ToDictionary(id => id, id => TrainExits(exits[id].ToList(), today));
+    }
+
+    private static Forecast? TrainExits(List<StockMovement> exits, DateTime today)
+    {
         if (exits.Count == 0)
             return null;
         var start = exits.Min(m => m.Date.Date);
@@ -78,7 +93,8 @@ public static class DemandModel
         int count = (today - start).Days;
         if (count < 14)
             return null;
-        var y = Enumerable.Range(0, count).Select(i => (double)-exits.Where(m => m.Date.Date == start.AddDays(i)).Sum(m => m.Quantity)).ToArray();
+        var daily = exits.GroupBy(m => m.Date.Date).ToDictionary(g => g.Key, g => -g.Sum(m => m.Quantity));
+        var y = Enumerable.Range(0, count).Select(i => (double)daily.GetValueOrDefault(start.AddDays(i))).ToArray();
         var validation = Fit(y, start, count - 7);
         double error = Enumerable.Range(count - 7, 7).Average(i => Math.Abs(y[i] - Predict(validation, i, start)));
         var weights = Fit(y, start, count);
