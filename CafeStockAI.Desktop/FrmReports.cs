@@ -37,7 +37,9 @@ public partial class FrmReports : DevExpress.XtraEditors.XtraForm, IInventoryPag
 
     private void UpdateDates()
     {
-        fromInput.Enabled = toInput.Enabled = reportInput.SelectedIndex != 0;
+        bool dated = reportInput.SelectedIndex != 0;
+        fromInput.Enabled = toInput.Enabled = dated;
+        fromInput.Visible = toInput.Visible = fromInputLabel.Visible = toInputLabel.Visible = dated;
     }
 
     public void RefreshData() => PageUi.Run(() =>

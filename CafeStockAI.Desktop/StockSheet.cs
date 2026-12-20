@@ -14,6 +14,11 @@ public sealed class StockSheet : UserControl
         AutoScroll = true
     };
     private readonly List<GridView> grids = new();
+    private readonly List<TableLayoutPanel> categoryCards = new();
+    private TableLayoutPanel[] categoryLanes = [];
+    private TableLayoutPanel? categoryTable;
+    private int visibleColumns;
+    private bool settingRows;
     public event Action<string>? InvalidInput;
     public event Action<Product>? ProductSelected;
     internal IReadOnlyList<GridView> Grids => grids;
@@ -22,6 +27,7 @@ public sealed class StockSheet : UserControl
     {
         BackColor = Color.FromArgb(243, 237, 227);
         Controls.Add(scroll);
+        scroll.ClientSizeChanged += (_, _) => ArrangeCategories();
     }
 
     public void CancelEdit()
@@ -58,12 +64,17 @@ public sealed class StockSheet : UserControl
             return;
         var groups = source.GroupBy(r => string.IsNullOrWhiteSpace(r.Category) ? "Kategorisiz" : r.Category, StringComparer.CurrentCultureIgnoreCase).OrderBy(g => g.Min(Lane)).ThenBy(g => g.Min(RowOrder)).ThenBy(g => g.Key).ToList();
         int columns = Math.Max(1, Math.Min(4, groups.Count));
+        settingRows = true;
         scroll.SuspendLayout();
         try
         {
             foreach (Control control in scroll.Controls.Cast<Control>().ToArray())
                 control.Dispose();
             grids.Clear();
+            categoryCards.Clear();
+            categoryLanes = [];
+            categoryTable = null;
+            visibleColumns = 0;
             var table = new TableLayoutPanel
             {
                 Dock = DockStyle.Top,
@@ -85,6 +96,8 @@ public sealed class StockSheet : UserControl
                 table.Controls.Add(lanes[i], i, 0);
             }
 
+            categoryTable = table;
+            categoryLanes = lanes;
             var heights = new int[columns];
             foreach (var group in groups)
             {
@@ -213,6 +226,7 @@ public sealed class StockSheet : UserControl
                 card.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
                 card.Controls.Add(title, 0, 0);
                 card.Controls.Add(grid, 0, 1);
+                categoryCards.Add(card);
                 var target = lanes[lane];
                 target.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 target.Controls.Add(card, 0, target.RowCount++);
@@ -220,7 +234,52 @@ public sealed class StockSheet : UserControl
         }
         finally
         {
+            settingRows = false;
+            visibleColumns = 0;
+            ArrangeCategories();
             scroll.ResumeLayout(true);
+        }
+    }
+
+    private void ArrangeCategories()
+    {
+        if (settingRows || categoryTable is null || categoryLanes.Length == 0)
+            return;
+        int columns = Math.Clamp((scroll.ClientSize.Width - 32) / 320, 1, categoryLanes.Length);
+        if (columns == visibleColumns || !EndEdit())
+            return;
+        visibleColumns = columns;
+        categoryTable.SuspendLayout();
+        foreach (var lane in categoryLanes)
+            lane.SuspendLayout();
+        try
+        {
+            foreach (var card in categoryCards)
+                card.Parent?.Controls.Remove(card);
+            for (int index = 0; index < categoryLanes.Length; index++)
+            {
+                categoryLanes[index].RowStyles.Clear();
+                categoryLanes[index].RowCount = 0;
+                categoryLanes[index].Visible = index < columns;
+                categoryTable.ColumnStyles[index].SizeType = index < columns ? SizeType.Percent : SizeType.Absolute;
+                categoryTable.ColumnStyles[index].Width = index < columns ? 100f / columns : 0;
+            }
+            categoryTable.MinimumSize = new Size(columns * 320, 0);
+            var heights = new int[columns];
+            foreach (var card in categoryCards)
+            {
+                int index = Array.IndexOf(heights, heights.Min());
+                var lane = categoryLanes[index];
+                lane.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                lane.Controls.Add(card, 0, lane.RowCount++);
+                heights[index] += card.MinimumSize.Height + card.Margin.Vertical;
+            }
+        }
+        finally
+        {
+            foreach (var lane in categoryLanes)
+                lane.ResumeLayout(true);
+            categoryTable.ResumeLayout(true);
         }
     }
 

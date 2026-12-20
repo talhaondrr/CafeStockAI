@@ -10,6 +10,12 @@ internal static class Program
         try
         {
             ApplicationConfiguration.Initialize();
+            if (args.Length == 2 && args[0] == "--check-layout")
+            {
+                LayoutCheck.Run(args[1]);
+                return;
+            }
+
             if (args.Length == 2 && args[0] == "--check-system")
             {
                 try

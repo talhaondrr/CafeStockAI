@@ -184,6 +184,7 @@ public partial class FrmAnalysis : DevExpress.XtraEditors.XtraForm, IInventoryPa
             chart.Paint += (_, e) => DrawSeries(chart, e.Graphics, forecast.Series, row.Product.Unit);
             dialog.Controls.Add(chart);
             chart.BringToFront();
+            summary.SendToBack();
         }
         dialog.ShowDialog(this);
     }

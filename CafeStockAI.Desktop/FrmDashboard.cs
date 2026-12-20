@@ -50,6 +50,8 @@ public partial class FrmDashboard : DevExpress.XtraEditors.XtraForm
             grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6);
         }
 
+        foreach (var heading in new[] { warehouseTitle, chartTitle, criticalTitle, insightTitle, lblRecentMovementsTitle })
+            heading.SendToBack();
         quickSearch.Dock = DockStyle.None;
         operatorLabel.Dock = DockStyle.None;
         quickSearch.Anchor = AnchorStyles.Left | AnchorStyles.Right;
@@ -73,7 +75,7 @@ public partial class FrmDashboard : DevExpress.XtraEditors.XtraForm
         value.AutoSize = false;
         value.Dock = DockStyle.Fill;
         value.TextAlign = ContentAlignment.MiddleLeft;
-        title.BringToFront();
+        title.SendToBack();
     }
 
     private void ConfigureNavigation()

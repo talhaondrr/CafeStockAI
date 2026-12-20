@@ -182,7 +182,7 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
         productSheet.SetRows(((List<Product>)grid.DataSource).Select(p => new CountDraft { Product = p, ProductId = p.Id, Name = p.Name, Category = p.Category, Unit = p.Unit, ExpectedDepot = p.MinimumStock, IsPreview = true }), false, true);
         grid.ClearSelection();
         ClearEditor();
-        status.Text = $"Toplam {products.Count} ürün • Listelenen {grid.Rows.Count} • Birimi eksik {products.Count(p => string.IsNullOrWhiteSpace(p.Unit))}";
+        status.Text = $"Toplam {products.Count} ürün • Listelenen {((List<Product>)grid.DataSource).Count} • Birimi eksik {products.Count(p => string.IsNullOrWhiteSpace(p.Unit))}";
     }
 
     private void ClearEditor()
