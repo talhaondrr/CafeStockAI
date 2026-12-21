@@ -7,7 +7,7 @@ C# / .NET 8 Windows Forms dönem projesi. Güncel kapsam yalnız **Elazığ şub
 1. Visual Studio 2026'da CafeStockAI.Desktop.sln dosyasını açın; başlangıç projesi CafeStockAI.Desktop olsun.
 2. Paketleri geri yükleyip uygulamayı çalıştırın.
 3. İlk açılışta mevcut JSON kayıtları yedeklenir ve tek Elazığ düzenine alınır. Diğer şubelerin kayıtları yedekte korunur. Personeller/roller ve ürünler korunur.
-4. Giriş ekranındaki **Elazığ • SQL bağlantısı** düğmesini açın. SSMS'de kullandığınız sunucu ve veritabanı adını girip **Bağlan ve Elazığ'a aktar** seçin. Windows oturumu kullanılır.
+4. Yönetici hesabıyla giriş yapıp **Yönetim → Ayarlar → Veritabanı bağlantısı** ekranını açın. SSMS'de kullandığınız sunucu ve veritabanı adını girip **Bağlan ve Elazığ'a aktar** seçin. Windows oturumu kullanılır.
 5. Başarılı aktarımın ardından kullanıcı adınızla giriş yapın. Mevcut şifreler korunur; yeni hesapların ilk şifresi 123456'dır.
 
 Uygulama önce bağlantıyı doğrular; EF migration ile yalnız **cafestock** şemasını oluşturur. Mevcut **dbo** tabloları değiştirilmez ve dbo içindeki kayıtlar otomatik birleştirilmez. Aktarım kaynağı çalışan masaüstü uygulamasının JSON kayıtlarıdır. Başarılı aktarım ve karşılaştırma sonrasında SQL etkinleştirilir. Dolu SQL şeması yeniden bağlanırken kaynak dosyalarla ezilmez.
@@ -45,10 +45,10 @@ Kod derlendi, model ve ilişkisel test sağlayıcısı kontrolleri geçti. Ajan 
 
 [Şartname](docs/PROJE-SARTNAMESI.md), [veritabanı tasarımı](docs/VERITABANI-TASARIMI.md), [güncel SQL durumu](docs/SQL-GECISI-DURUM.md).
 
-DevExpress dönüşümü henüz yapılmadı. Lisans/deneme süresinin teslimi kapsaması gerekir. Teslim raporu, ER/sınıf şemaları ve canlı demo ayrıca hazırlanacak. AI ile kod yardımından yararlanıldığı raporda belirtilmelidir. Kaynak kodu ve gerçek geliştirme geçmişi GitHub'da tutulur; gerçek veritabanı, kullanıcı dosyaları, yedekler ve gizli bilgiler depoya eklenmez.
+Gerçek DevExpress 26.1.5 kullanılıyor. Designer lisans bildirimi deneme süresinin dolduğunu gösteriyor; teslim için geçerli lisans kullanıcı hesabıyla doğrulanmalı. Teslim raporu, ER/sınıf şemaları ve canlı demo ayrıca hazırlanacak. AI ile kod yardımından yararlanıldığı raporda belirtilmelidir. Kaynak kodu ve gerçek geliştirme geçmişi GitHub'da tutulur; gerçek veritabanı, kullanıcı dosyaları, yedekler ve gizli bilgiler depoya eklenmez.
 
 ## Çizelge görünümü
-Sayım ekranı ve güncel stok raporu, Excel kaynağındaki A/D/G/J sütun grupları ve satır sırasıyla kategori bloklarını yan yana gösterir. Birim, Depo, Bar ve toplam sütunları vardır. Kategori filtresi ve Liste/Çizelge geçişi desteklenir; sayım girişleri aynı taslak üzerinde korunur. Dar ekranlarda yatay, uzun çizelgede dikey kaydırma kullanılabilir.
+Sayım ekranı ve güncel stok raporu, Excel kaynağındaki kategori ve ürün sırasını korur. Kategori blokları pencere genişliğine göre en kısa sütuna yerleşir. Birim, Depo, Bar ve toplam sütunları vardır. Kategori filtresi ve Liste/Çizelge geçişi desteklenir; sayım girişleri aynı taslak üzerinde korunur. Dar ekranlarda yatay, uzun çizelgede dikey kaydırma kullanılabilir.
 
 ## 17 Ekim 2026 DevExpress ve teslim hazırlığı
 - Gerçek `DevExpress.Win.Grid` 26.1.5 paketi eklendi. Formlar `XtraForm`; ürün/sayım/güncel stok kategori tabloları `GridControl` + `GridView`; giriş ve SQL kontrol düğmeleri `SimpleButton` kullanır. Diğer listelerde standart WinForms kontrolleri halen bulunur.
@@ -56,7 +56,7 @@ Sayım ekranı ve güncel stok raporu, Excel kaynağındaki A/D/G/J sütun grupl
 - Visual Studio'da DevExpress yerel paket kaynağı (kurulumun Components/System/Components/packages klasörü) ya da yetkili DevExpress NuGet kaynağı etkin olmalıdır. Besleme anahtarını kaynak koda eklemeyin.
 - Girişte SQL kurulum düğmesi kaldırıldı. Genel yetkili kullanıcı Ayarlar → Veritabanı bağlantısı ile kurulum yapabilir. Ayarlar → SQL bağlantısını kontrol et gerçek SQL snapshot'ından kayıt adetlerini okur; veri değiştirmez.
 - Canlı SQL Server bağlantısı agent ortamından doğrulanamadı. Kaydedilmiş bağlantı dosyası tek başına veri aktarımının doğrulaması değildir. SQL kontrolü ve ekle/güncelle → yeniden aç senaryosu normal uygulamada çalıştırılmalıdır.
-- Tamamlanan DevExpress özellik testinde kullanıcı girişleri, yetkiler, sayım onayı, çizelgede ürün sayısı, hücre girişleri, toplamlar ve filtrede taslak korunumu geçti. Son hücre yüksekliği, boş görsel başlığı ve SQL kontrol düğmesi için yeni etkileşimli test başlatılmadı; derleme kontrolü uygulanır.
+- Tamamlanan DevExpress özellik testinde kullanıcı girişleri, yetkiler, sayım onayı, çizelgede ürün sayısı, hücre girişleri, toplamlar ve filtrede taslak korunumu geçti. Güncel görünüm kontrolünde 12 form iki pencere boyutunda açıldı; yönetim sekmeleri ve rapor türleriyle 32 görüntü incelendi. Boyut değişiminde 99 ürün ve 7.5 sayım değeri korundu. Ayrıntılar docs/EKRAN-KONTROLU.md dosyasında.
 - SQLite yalnız ayrı ilişkisel kalıcılık testlerinde kullanılır; üretim veritabanı SQL Server Express'tir.
 
 ## Mobil personel ve yönetim arayüzü
@@ -65,3 +65,6 @@ Sayım ekranı ve güncel stok raporu, Excel kaynağındaki A/D/G/J sütun grupl
 Personel sayım gönderir; müdürler onay/ret ve analiz yapar. İşletme sahibi/genel müdür ürün, personel, hesap ve işletme ayarlarına da erişir. Mobil web ASP.NET Core kullanır; DevExpress masaüstünde korunur. Şu an yalnız localhost; yayın ve mobil veri erişimi kapalıdır.
 
 Ayrıntılar: [Mobil kullanım](docs/MOBIL-KULLANIM.md).
+
+## 21 Aralık 2026 ortam doğrulaması
+Visual Studio Community 2026 18.13.2 kurulumu ve çözüm açılışı doğrulandı. Giriş ve Sayım tasarım görünümleri açıldı; Sayım'ın veri modeli ayrı dosyaya taşındı. Gerçek 125/150 yüzde DPI testleri ve geçerli DevExpress lisansı halen bekliyor. Ayrıntılar [ortam kontrolü](docs/VS2026-DEVEXPRESS-KONTROLU.md) dosyasında.

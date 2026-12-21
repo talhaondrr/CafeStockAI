@@ -7,9 +7,9 @@ Kaynak: Kullanıcının paylaştığı 4 sayfalık “Nesne Tabanlı Programlama
 | Şart | Mevcut uygulama | Gerekli uyarlama |
 |---|---|---|
 | Bireysel C# Windows Forms | C# / .NET 8 WinForms | Korunacak; öğrenci mimariyi açıklayabilmeli |
-| Visual Studio 2026 | Çözüm 2022 / 17.14; kurulum envanterinde 2026 doğrulanmadı | 2026 kurulumu, çözüm ve tasarımcı kontrolü |
-| DevExpress | Standart kontroller ve özel çizimler; paket referansı yok | XtraForm, GridControl/GridView, düzen ve giriş bileşenlerine gerçek geçiş |
-| Access dışı veritabanı | Yerel JSON dosyaları | SQL Server Express + EF Core; ilişkisel veri modeli ve aktarım |
+| Visual Studio 2026 | VS Community 2026 18.13.2 kurulumu, çözüm açılışı ve VS MSBuild derlemesi doğrulandı | Giriş/Sayım Designer açıldı; diğer Designer kaydetme kontrolleri ve farklı DPI testi bekliyor |
+| DevExpress | Gerçek DevExpress.Win.Grid 26.1.5, XtraForm ve GridControl/GridView var | Deneme süresi dolmuş; teslim lisansı kullanıcı hesabından doğrulanmalı |
+| Access dışı veritabanı | SQL Server Express + EF Core ilişkisel model ve aktarım kodu var | Canlı SQL Server doğrulaması bekliyor |
 | CRUD ve ilişkili tablolar | İşlevler var, ilişkisel DB yok | İşlemler veritabanı üzerinden çalışmalı; PK/FK ve doğrulamalar |
 | OOP kavramları | Sınıflar, IInventoryPage, List/Dictionary, form kalıtımı, QuantityInput override, try/catch var | İş mantığı/veri erişimi ayrılmalı; domain doğrulaması ve servis arayüzleri geliştirilmeli |
 | Kullanıcı doğrulaması ve hata mesajları | Mevcut | DB/DevExpress geçişinde korunacak |

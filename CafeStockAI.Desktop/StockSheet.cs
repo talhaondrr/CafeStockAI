@@ -245,7 +245,8 @@ public sealed class StockSheet : UserControl
     {
         if (settingRows || categoryTable is null || categoryLanes.Length == 0)
             return;
-        int columns = Math.Clamp((scroll.ClientSize.Width - 32) / 320, 1, categoryLanes.Length);
+        int categoryWidth = LogicalToDeviceUnits(320);
+        int columns = Math.Clamp((scroll.ClientSize.Width - LogicalToDeviceUnits(32)) / categoryWidth, 1, categoryLanes.Length);
         if (columns == visibleColumns || !EndEdit())
             return;
         visibleColumns = columns;
@@ -264,7 +265,7 @@ public sealed class StockSheet : UserControl
                 categoryTable.ColumnStyles[index].SizeType = index < columns ? SizeType.Percent : SizeType.Absolute;
                 categoryTable.ColumnStyles[index].Width = index < columns ? 100f / columns : 0;
             }
-            categoryTable.MinimumSize = new Size(columns * 320, 0);
+            categoryTable.MinimumSize = new Size(columns * categoryWidth, 0);
             var heights = new int[columns];
             foreach (var card in categoryCards)
             {

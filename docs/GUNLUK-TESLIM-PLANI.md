@@ -65,3 +65,5 @@ Bir günün işi bitmediyse sonraki gün önce kalan işi ve takvime etkisini de
 - 20 Aralık performans çalışması tamamlandı. Tekrarlanabilir ölçüm, tahmin eşitliği ve ilişkisel test sonuçları docs/PERFORMANS.md dosyasında; commit 0ff45ff.
 - 21 Aralık masaüstü görünüm işi 20 Aralık'ta erkenden yapıldı. 12 form, iki pencere boyutu, yönetim sekmeleri ve rapor türleri incelendi. Sonuçlar docs/EKRAN-KONTROLU.md dosyasında. Farklı DPI ve VS Designer kontrolü 22 Aralık göreviyle birlikte ilerletilecek.
 - Sonraki günlük hatırlatma, tamamlanan bu iki işi tekrar etmek yerine 22 Aralık görevini önerebilir.
+
+- 22 Aralık görevinin ortam/Designer kontrolüne 21 Aralık'ta başlandı. VS Community 2026 18.13.2 ve çözüm açılışı doğrulandı. Giriş ve Sayım Designer görünümleri açıldı. DevExpress deneme lisansı dolmuş; kullanıcı hesabıyla lisans doğrulaması ile gerçek 125/150 yüzde DPI ve kalan Designer kaydetme kontrolleri açık. Ayrıntılar docs/VS2026-DEVEXPRESS-KONTROLU.md dosyasında.
