@@ -7,13 +7,13 @@ public partial class FrmEmployees : DevExpress.XtraEditors.XtraForm, IInventoryP
     {
         InitializeComponent();
         CoffeePageStyle.Apply(this, titleLabel, saveButton);
-        layout.RowStyles[0].Height = 78;
+        layout.RowStyles[0].Height = LogicalToDeviceUnits(78);
         layout.RowStyles[1].Height = 0;
         summary.Visible = false;
         editor.RowStyles[1].Height = 0;
         editorHint.Visible = false;
-        editor.RowStyles[7].Height = 45;
-        branchInput.Height = 40;
+        editor.RowStyles[7].Height = LogicalToDeviceUnits(45);
+        branchInput.Height = LogicalToDeviceUnits(40);
         editor.RowStyles[10].Height = 0;
         phoneHint.Visible = false;
         editorTitle.ForeColor = listTitle.ForeColor = CoffeePageStyle.Espresso;

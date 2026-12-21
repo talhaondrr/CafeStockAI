@@ -10,6 +10,7 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
     {
         InitializeComponent();
         ConfigureAppearance();
+        CoffeePageStyle.MakeScrollable(this, layout);
         searchDelay.Tick += (_, _) =>
         {
             searchDelay.Stop();
@@ -46,22 +47,22 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
         mode.ForeColor = espresso;
 
         layout.SuspendLayout();
-        layout.RowStyles[0].Height = 50;
+        layout.RowStyles[0].Height = LogicalToDeviceUnits(50);
         layout.RowStyles[1].Height = 0;
-        layout.RowStyles[2].Height = 157;
+        layout.RowStyles[2].Height = LogicalToDeviceUnits(157);
         layout.RowStyles[3].Height = 0;
         layout.RowStyles[5].Height = 0;
 
         var editorCard = new CoffeeCard { Dock = DockStyle.Fill, Padding = new Padding(16, 10, 16, 8), Margin = new Padding(0, 0, 0, 12) };
         var form = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = Color.Transparent };
-        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
+        form.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(30)));
         form.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+        form.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(42)));
         mode.Dock = DockStyle.Fill;
         form.Controls.Add(mode, 0, 0);
 
         var fields = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 2, BackColor = Color.Transparent };
-        fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 23));
+        fields.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(23)));
         fields.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         var inputs = new (Label Label, Control Input, float Width)[]
         {
@@ -91,15 +92,21 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
         newButton.ForeColor = espresso;
         deleteButton.BackColor = Color.FromArgb(250, 231, 225);
         deleteButton.ForeColor = Color.FromArgb(142, 55, 46);
+        foreach (var button in actions.Controls.OfType<Button>())
+        {
+            button.AutoSize = true;
+            button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            button.MinimumSize = new Size(LogicalToDeviceUnits(120), LogicalToDeviceUnits(36));
+        }
 
         var catalogCard = new CoffeeCard { Dock = DockStyle.Fill, Padding = new Padding(14, 8, 14, 8), Margin = Padding.Empty };
         var catalog = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 3, BackColor = Color.Transparent };
         catalog.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
         catalog.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 39));
         catalog.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 26));
-        catalog.RowStyles.Add(new RowStyle(SizeType.Absolute, 41));
+        catalog.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(41)));
         catalog.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        catalog.RowStyles.Add(new RowStyle(SizeType.Absolute, 23));
+        catalog.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(23)));
         catalog.Controls.Add(new Label
         {
             Text = "Ürün kataloğu",

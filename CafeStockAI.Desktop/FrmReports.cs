@@ -20,6 +20,13 @@ public partial class FrmReports : DevExpress.XtraEditors.XtraForm, IInventoryPag
     {
         InitializeComponent();
         CoffeePageStyle.Apply(this, titleLabel, exportButton);
+        layout.RowStyles[3].Height = LogicalToDeviceUnits(60);
+        foreach (var button in actions.Controls.OfType<Button>())
+        {
+            button.AutoSize = true;
+            button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            button.MinimumSize = new Size(LogicalToDeviceUnits(145), LogicalToDeviceUnits(36));
+        }
         CoffeePageStyle.Frame(layout, 4, new Padding(8));
         QuantityText.Setup(this);
         viewButton.Click += (_, _) =>
@@ -92,7 +99,7 @@ public partial class FrmReports : DevExpress.XtraEditors.XtraForm, IInventoryPag
         sheet.Visible = current && sheetMode;
         grid.Visible = !sheet.Visible;
         viewButton.Text = sheet.Visible ? "Liste görünümü" : "Çizelge görünümü";
-        layout.RowStyles[2].Height = current ? 80 : 165;
+        layout.RowStyles[2].Height = LogicalToDeviceUnits(current ? 80 : 165);
         if (current)
             sheet.SetRows(rows.GroupBy(r => r.ProductId).Select(g =>
             {

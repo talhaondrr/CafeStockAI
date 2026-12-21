@@ -79,7 +79,7 @@ colBirim.Name = "colBirim";
 colSınır.Name = "colSınır";
 colGün.Name = "colGün";
 colÖneri.Name = "colÖneri"; colÖneri.FillWeight = 260F; colGün.FillWeight = 160F; colStok.FillWeight = 70F; colBirim.FillWeight = 65F; colSınır.FillWeight = 75F;
-AutoScaleDimensions = new SizeF(7F,15F); AutoScaleMode = AutoScaleMode.Font; Font = new Font("Segoe UI",10F); BackColor = Color.FromArgb(243, 237, 227); ClientSize = new Size(1084,761); MinimumSize = new Size(950,650); Name = "FrmAnalysis"; Text = "CafeStock AI - Stok Analizi"; Controls.Add(layout);
+AutoScaleDimensions = new SizeF(7F,17F); AutoScaleMode = AutoScaleMode.Font; Font = new Font("Segoe UI",10F); BackColor = Color.FromArgb(243, 237, 227); ClientSize = new Size(1084,761); MinimumSize = new Size(950,650); Name = "FrmAnalysis"; Text = "CafeStock AI - Stok Analizi"; Controls.Add(layout);
 ((System.ComponentModel.ISupportInitialize)grid).EndInit();
 editor.ResumeLayout(false); editor.PerformLayout(); actions.ResumeLayout(false); layout.ResumeLayout(false); layout.PerformLayout(); ResumeLayout(false); }
 private TableLayoutPanel layout;

@@ -69,7 +69,7 @@ namespace CafeStockAI.Desktop
             grid.Columns.AddRange(new DataGridViewColumn[] { colName, colRole, colBranch, colPhone, colHireDate }); listLayout.Controls.Add(grid,0,2);
             statusLabel.Text = "Yeni kayıt ekleyin veya düzenlemek için listeden bir personel seçin."; statusLabel.Dock = DockStyle.Fill; statusLabel.TextAlign = ContentAlignment.MiddleLeft; statusLabel.ForeColor = Color.FromArgb(124,102,80);
             errors.ContainerControl = this; errors.BlinkStyle = ErrorBlinkStyle.NeverBlink;
-            AutoScaleDimensions = new SizeF(7F,15F); AutoScaleMode = AutoScaleMode.Font; Font = new Font("Segoe UI",10F); BackColor = Color.FromArgb(243,237,227); ForeColor = Color.FromArgb(62,43,28); ClientSize = new Size(1180,780); MinimumSize = new Size(950,650); Name = "FrmEmployees"; Text = "CafeStock AI - Personel Yönetimi"; Controls.Add(layout);
+            AutoScaleDimensions = new SizeF(7F,17F); AutoScaleMode = AutoScaleMode.Font; Font = new Font("Segoe UI",10F); BackColor = Color.FromArgb(243,237,227); ForeColor = Color.FromArgb(62,43,28); ClientSize = new Size(1180,780); MinimumSize = new Size(950,650); Name = "FrmEmployees"; Text = "CafeStock AI - Personel Yönetimi"; Controls.Add(layout);
             ((System.ComponentModel.ISupportInitialize)grid).EndInit(); ((System.ComponentModel.ISupportInitialize)errors).EndInit(); ResumeLayout(false);
         }
         private TableLayoutPanel layout, body, editor, listLayout;

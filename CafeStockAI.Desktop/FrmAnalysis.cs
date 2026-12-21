@@ -89,7 +89,7 @@ public partial class FrmAnalysis : DevExpress.XtraEditors.XtraForm, IInventoryPa
         }
 
         layout.RowCount = 7;
-        layout.RowStyles.Insert(2, new RowStyle(SizeType.Absolute, 76));
+        layout.RowStyles.Insert(2, new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(76)));
         layout.SetRow(statusLabel, 6);
         layout.SetRow(grid, 5);
         layout.SetRow(actions, 4);
@@ -169,7 +169,7 @@ public partial class FrmAnalysis : DevExpress.XtraEditors.XtraForm, IInventoryPa
         var summary = new Label
         {
             Dock = DockStyle.Top,
-            Height = 102,
+            Height = LogicalToDeviceUnits(102),
             Text = row.Plan.Priority + " · " + row.Plan.Reason + "\n"
                 + row.Plan.Explain(row.Product.Unit, row.Stok, row.Sınır, row.Forecast)
         };

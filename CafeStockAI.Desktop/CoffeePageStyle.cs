@@ -10,6 +10,8 @@ internal static class CoffeePageStyle
     internal static void Apply(Form page, Label? title, params Button[] primaryActions)
     {
         page.BackColor = Canvas;
+        if (page.Controls.OfType<TableLayoutPanel>().FirstOrDefault() is { } root && page is not FrmDashboard)
+            MakeScrollable(page, root);
         if (title is not null)
         {
             title.Font = new Font("Georgia", 21, FontStyle.Bold);
@@ -28,6 +30,7 @@ internal static class CoffeePageStyle
         foreach (var grid in Descendants(page).OfType<DataGridView>())
         {
             grid.EnableHeadersVisualStyles = false;
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             grid.BackgroundColor = Color.FromArgb(255, 253, 249);
             grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
@@ -38,6 +41,37 @@ internal static class CoffeePageStyle
             grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Espresso;
             grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(253, 250, 246);
         }
+    }
+
+    internal static void MakeScrollable(Form page, TableLayoutPanel layout)
+    {
+        page.AutoScroll = true;
+        layout.Dock = DockStyle.None;
+        layout.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        layout.MinimumSize = new Size(page.LogicalToDeviceUnits(900), page.LogicalToDeviceUnits(620));
+        bool arranging = false;
+        void ResizeContent()
+        {
+            if (arranging) return;
+            arranging = true;
+            try
+            {
+                var size = new Size(
+                    Math.Max(layout.MinimumSize.Width, page.ClientSize.Width - page.Padding.Horizontal),
+                    Math.Max(layout.MinimumSize.Height, page.ClientSize.Height - page.Padding.Vertical));
+                layout.Bounds = new Rectangle(new Point(page.Padding.Left + page.AutoScrollPosition.X,
+                    page.Padding.Top + page.AutoScrollPosition.Y), size);
+                page.AutoScrollMinSize = new Size(size.Width + page.Padding.Horizontal, size.Height + page.Padding.Vertical);
+            }
+            finally { arranging = false; }
+        }
+        page.ClientSizeChanged += (_, _) => ResizeContent();
+        page.DpiChanged += (_, _) =>
+        {
+            layout.MinimumSize = new Size(page.LogicalToDeviceUnits(900), page.LogicalToDeviceUnits(620));
+            ResizeContent();
+        };
+        ResizeContent();
     }
 
     internal static void Frame(TableLayoutPanel layout, int row, Padding padding)

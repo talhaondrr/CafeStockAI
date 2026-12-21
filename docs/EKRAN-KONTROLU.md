@@ -28,7 +28,7 @@ Görsel kontrol komutu ayrı test klasörü alır.
 
 ## Sınırlar
 
-Bu boyutlar pencere ölçüleridir. Windows ekran çözünürlüğü veya DPI ayarı değiştirilmedi. 125/150 yüzde ölçek ve Visual Studio Designer için ayrıca doğrulama gerekir. Mobil web, canlı SQL bağlantısı ve tüm iş akışları bu görsel çalışmanın kapsamına alınmadı.
+Bu ilk koşudaki boyutlar pencere ölçüleridir; o koşuda Windows DPI ayarı değiştirilmedi. Sonradan gerçek %125/%150 ölçek kontrolleri ve ek düzeltmeler tamamlandı: [DPI-KONTROLU.md](DPI-KONTROLU.md). Visual Studio Designer kapsamı ayrıca [VS2026-DEVEXPRESS-KONTROLU.md](VS2026-DEVEXPRESS-KONTROLU.md) dosyasındadır. Mobil web, canlı SQL bağlantısı ve tüm iş akışları bu görsel çalışmanın kapsamına alınmadı.
 
 İlk denemede normal mesaj döngüsü olmadan açılan test formları sırasında kapatılan bir form nedeniyle test kesildi. Test standart Application.Run mesaj döngüsüne taşındı; sonraki koşular bütün formları tamamladı.
 

@@ -2,19 +2,24 @@ namespace CafeStockAI.Desktop;
 
 internal static class LayoutCheck
 {
-    internal static void Run(string folder)
+    internal static void Run(string folder, int? expectedDpi = null)
     {
+        Directory.CreateDirectory(folder);
         using var host = new Form { Text = "CafeStock görünüm kontrolü", Size = new Size(400, 140) };
         host.Shown += (_, _) => host.BeginInvoke(new Action(() =>
         {
-            try { Capture(folder, host); }
-            catch (Exception error) { File.WriteAllText(Path.Combine(folder, "error.txt"), error.ToString()); }
+            try { Capture(folder, host, expectedDpi); }
+            catch (Exception error)
+            {
+                File.WriteAllText(Path.Combine(folder, "error.txt"), error.ToString());
+                Environment.ExitCode = 1;
+            }
             finally { host.Close(); }
         }));
         System.Windows.Forms.Application.Run(host);
     }
 
-    private static void Capture(string folder, Form host)
+    private static void Capture(string folder, Form host, int? expectedDpi)
     {
         Directory.CreateDirectory(folder);
         InventoryStore.TestDirectory = Path.Combine(folder, "isolated-data");
@@ -40,6 +45,9 @@ internal static class LayoutCheck
                 form.StartPosition = FormStartPosition.Manual;
                 form.Location = new Point(20, 20);
                 form.Show(host);
+                File.AppendAllText(Path.Combine(folder, "dpi.txt"), $"{form.GetType().Name}: DeviceDpi={form.DeviceDpi}\n");
+                if (expectedDpi is int requiredDpi && form.DeviceDpi != requiredDpi)
+                    throw new InvalidOperationException($"{form.GetType().Name}: beklenen DPI {requiredDpi}, gerçek DPI {form.DeviceDpi}. Ölçek testi geçerli değil.");
                 if (form is IInventoryPage page)
                     page.RefreshData();
                 foreach (var size in new[] { new Size(1100, 700), new Size(1600, 900) })
@@ -47,6 +55,18 @@ internal static class LayoutCheck
                     form.Size = size;
                     form.PerformLayout();
                     System.Windows.Forms.Application.DoEvents();
+                    if (form.AutoScroll)
+                    {
+                        bool horizontal = form.AutoScrollMinSize.Width > form.ClientSize.Width;
+                        bool vertical = form.AutoScrollMinSize.Height > form.ClientSize.Height;
+                        form.AutoScrollPosition = new Point(int.MaxValue, int.MaxValue);
+                        System.Windows.Forms.Application.DoEvents();
+                        if ((horizontal && form.AutoScrollPosition.X >= 0) || (vertical && form.AutoScrollPosition.Y >= 0))
+                            throw new InvalidOperationException(form.GetType().Name + ": taşan içeriğe kaydırarak erişilemiyor.");
+                        File.AppendAllText(Path.Combine(folder, "scroll.txt"), $"{form.GetType().Name}-{size.Width}: yatay={horizontal}, dikey={vertical}, konum={form.AutoScrollPosition}\n");
+                        form.AutoScrollPosition = Point.Empty;
+                        System.Windows.Forms.Application.DoEvents();
+                    }
                     using var bitmap = new Bitmap(form.Width, form.Height);
                     if (form.IsDisposed)
                         throw new InvalidOperationException(form.GetType().Name + " görüntü alınmadan kapandı.");

@@ -10,9 +10,9 @@ internal static class Program
         try
         {
             ApplicationConfiguration.Initialize();
-            if (args.Length == 2 && args[0] == "--check-layout")
+            if (args.Length is 2 or 3 && args[0] == "--check-layout")
             {
-                LayoutCheck.Run(args[1]);
+                LayoutCheck.Run(args[1], args.Length == 3 ? int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : null);
                 return;
             }
 

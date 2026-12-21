@@ -33,7 +33,11 @@ Geçerli DevExpress lisans hakkı bu ortamda doğrulanamadı. Kullanıcı, kendi
 
 StockSheet sütun seçimi ve minimum genişliği artık LogicalToDeviceUnits üzerinden hesaplanıyor. Önceki sabit 320 piksel eşik yüksek DPI ekranlarda yeterli fiziksel alan ayırmıyordu.
 
-Windows ekran ölçeği bu çalışmada değiştirilmedi. Gerçek 125/150 yüzde monitör ölçekleme kontrolü tamamlanmadı. Önceki görünüm testi 1100x700 ve 1600x900 pencere boyutları ile 800/1600/1100 genişlikte sayım değeri korunmasını kapsar; bu sonuç farklı DPI doğrulaması sayılmaz.
+Windows ölçeği %125 yapılarak ilk koşu tamamlandı. bin/dpi-check/125/dpi.txt dosyasında 12 formun DeviceDpi değeri 120 olarak kaydedildi; 32 görüntü ve sayım taslağının 99 ürün/7.5 miktarını koruduğu kontrol sonucu üretildi. Görsel incelemede bazı sabit yüksekliklerin yüksek DPI altında kesilmeye yol açtığı görüldü.
+
+Çalışma zamanında atanan satır/kontrol yükseklikleri LogicalToDeviceUnits ile ölçeklendi. Dar ekranlar için kaydırma ve minimum içerik boyutu eklendi; ilgili formların yazı tipi ölçek tabanı düzeltildi. Uygulamanın DPI modu açıkça PerMonitorV2 yapıldı. Bu değişiklikler VS 2026 MSBuild ile başarıyla derlendi.
+
+Son kaynaklarla gerçek %125 ve %150 koşuları tamamlandı. Her koşuda 12 formun DeviceDpi değeri sırasıyla 120 ve 144 olarak doğrulandı. İki pencere boyutu, rapor türleri ve yönetim sekmeleri için toplam 64 form görüntüsü üretildi. Kaydırarak taşan içeriğe erişim ve 99 ürün/7.5 sayım değerinin korunması kontrolleri geçti. Ayrıntılar [DPI-KONTROLU.md](DPI-KONTROLU.md) dosyasında. Kullanıcı testlerin ardından Windows ölçeğini %100'e döndürdüğünü bildirdi; bu dönüş ayrıca bir DPI koşusuyla doğrulanmadı.
 
 ## Yeniden kontrol
 
@@ -43,6 +47,6 @@ VS 2026'da çözümü açıp Sayım formunda Shift+F7 ile tasarım görünümün
 
 VS 2026 kurulumunun MSBuild aracıyla son kaynak değişiklikleri dahil altı proje başarıyla derlendi. DevExpress değerlendirme uyarısı var.
 
-Son çalışma zamanı kontrolü ürünler formundaki DevExpress “About” bildiriminin önünde bekledi. Otomatik onay incelemesi bildirimin Close düğmesine basılmasını lisans uyarısını bastırma kuralı gerekçesiyle reddetti. Bu kontrolün result.txt/draft-resize.txt başarı çıktıları oluşmadı; son değişikliklerden sonraki çalışma zamanı koşusu tamamlandı sayılmadı.
+İlk tekrarlar lisans bildirimi/ürün formunun kapanması nedeniyle kesildi; bunlar başarılı koşu sayılmadı. Klasör adı %125 olmasına rağmen DeviceDpi=96 ölçülen eski koşu da DPI kanıtı olarak kullanılmadı. Son complete-125 ve complete-150 koşularında bütün başarı dosyaları oluştu ve hata dosyası oluşmadı.
 
-Kullanıcı açık lisans bildirimini kapatıp haber verdiğinde bekleyen kontrol devam edebilir. Geçerli lisans kaydı ayrıca kullanıcı hesabından sağlanmalıdır.
+Ölçek kontrolü isteğe bağlı beklenen DPI parametresi alır: --check-layout <ayrı-klasör> 120 (%125) veya 144 (%150). Her formda gerçek DeviceDpi karşılaştırılır; uyuşmazlıkta hata dosyası ve başarısız çıkış kodu üretilir. Gerçek kayıtlar yerine ayrı örnek veriler kullanılır. Lisans bildirimi bastırılmadı; geçerli teslim lisansı kullanıcı hesabından ayrıca doğrulanmalıdır. Diğer formların Designer düzenleme/kaydetme turu hâlâ ayrı kontroldür.

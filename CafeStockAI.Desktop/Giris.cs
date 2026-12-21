@@ -5,7 +5,16 @@ public partial class FrmLogin : DevExpress.XtraEditors.XtraForm
     {
         InitializeComponent();
         CoffeePageStyle.Apply(this, lblLoginTitle);
+        root.MinimumSize = new Size(LogicalToDeviceUnits(900), LogicalToDeviceUnits(700));
+        foreach (int row in new[] { 0, 1, 2, 3, 5 })
+            brandLayout.RowStyles[row].SizeType = SizeType.AutoSize;
+        brandHeadline.AutoSize = brandDescription.AutoSize = brandFooter.AutoSize = true;
+        rightLayout.RowStyles[1].Height = LogicalToDeviceUnits(600);
+        int[] rowHeights = [36, 48, 53, 27, 52, 27, 45, 39, 52, 48];
+        for (int row = 0; row < rowHeights.Length; row++)
+            formLayout.RowStyles[row].Height = LogicalToDeviceUnits(rowHeights[row]);
         btnLogin.Appearance.BackColor = CoffeePageStyle.Accent;
+        btnLogin.MinimumSize = new Size(0, LogicalToDeviceUnits(44));
         showPassword.CheckedChanged += (_, _) => txtPassword.UseSystemPasswordChar = !showPassword.Checked;
         if (SqlMode.Configured && !SqlMode.Enabled)
         {

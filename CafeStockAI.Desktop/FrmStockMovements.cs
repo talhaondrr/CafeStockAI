@@ -10,6 +10,7 @@ public partial class FrmStockMovements : DevExpress.XtraEditors.XtraForm, IInven
     {
         InitializeComponent();
         ConfigureAppearance();
+        CoffeePageStyle.MakeScrollable(this, layout);
         QuantityText.Setup(this);
         typeInput.Items.AddRange(new object[] { "Giriş", "Çıkış" });
         typeInput.SelectedIndex = 0;
@@ -39,9 +40,9 @@ public partial class FrmStockMovements : DevExpress.XtraEditors.XtraForm, IInven
     {
         layout.SuspendLayout();
         BackColor = Color.FromArgb(247, 241, 232);
-        layout.RowStyles[0].Height = 45;
-        layout.RowStyles[1].Height = 30;
-        layout.RowStyles[2].Height = 248;
+        layout.RowStyles[0].Height = LogicalToDeviceUnits(45);
+        layout.RowStyles[1].Height = LogicalToDeviceUnits(30);
+        layout.RowStyles[2].Height = LogicalToDeviceUnits(248);
         layout.RowStyles[3].Height = 0;
         layout.RowStyles[5].Height = 0;
         titleLabel.ForeColor = Color.FromArgb(74, 41, 27);
@@ -49,17 +50,17 @@ public partial class FrmStockMovements : DevExpress.XtraEditors.XtraForm, IInven
 
         var formCard = new CoffeeCard { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 10), Margin = new Padding(0, 0, 0, 12) };
         var form = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = Color.Transparent };
-        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 33));
+        form.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(33)));
         form.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 45));
+        form.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(45)));
         form.Controls.Add(SectionTitle("Yeni stok hareketi"), 0, 0);
         form.Controls.Add(editor, 0, 1);
         form.Controls.Add(actions, 0, 2);
         formCard.Controls.Add(form);
         layout.Controls.Add(formCard, 0, 2);
         editor.Margin = Padding.Empty;
-        editor.RowStyles[0].Height = editor.RowStyles[2].Height = 22;
-        editor.RowStyles[1].Height = editor.RowStyles[3].Height = 36;
+        editor.RowStyles[0].Height = editor.RowStyles[2].Height = LogicalToDeviceUnits(22);
+        editor.RowStyles[1].Height = editor.RowStyles[3].Height = LogicalToDeviceUnits(36);
 
         editor.SetCellPosition(areaInputLabel, new TableLayoutPanelCellPosition(1, 0));
         editor.SetCellPosition(areaInput, new TableLayoutPanelCellPosition(1, 1));
@@ -69,6 +70,12 @@ public partial class FrmStockMovements : DevExpress.XtraEditors.XtraForm, IInven
         saveButton.BackColor = Color.FromArgb(111, 55, 33);
         refreshButton.BackColor = Color.FromArgb(241, 230, 219);
         refreshButton.ForeColor = Color.FromArgb(83, 54, 39);
+        foreach (var button in new[] { saveButton, refreshButton })
+        {
+            button.AutoSize = true;
+            button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            button.MinimumSize = new Size(LogicalToDeviceUnits(145), LogicalToDeviceUnits(36));
+        }
         statusLabel.Margin = new Padding(10, 10, 0, 0);
         actions.Controls.Add(statusLabel);
 
@@ -76,9 +83,9 @@ public partial class FrmStockMovements : DevExpress.XtraEditors.XtraForm, IInven
         var history = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 3, BackColor = Color.Transparent };
         history.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 52));
         history.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 48));
-        history.RowStyles.Add(new RowStyle(SizeType.Absolute, 43));
+        history.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(43)));
         history.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        history.RowStyles.Add(new RowStyle(SizeType.Absolute, 23));
+        history.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(23)));
         history.Controls.Add(SectionTitle("Hareket geçmişi"), 0, 0);
         historySearch.PlaceholderText = "Ürün, işlem veya açıklama ara…";
         historySearch.AccessibleName = "Hareket geçmişinde ara";

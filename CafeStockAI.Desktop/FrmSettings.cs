@@ -5,7 +5,7 @@ public partial class FrmSettings : DevExpress.XtraEditors.XtraForm, IInventoryPa
     {
         InitializeComponent();
         CoffeePageStyle.Apply(this, titleLabel, saveButton);
-        layout.RowStyles[2].Height = 90;
+        layout.RowStyles[2].Height = LogicalToDeviceUnits(90);
         grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
         CoffeePageStyle.Frame(layout, 2, new Padding(12, 10, 12, 0));
