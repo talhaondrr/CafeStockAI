@@ -11,13 +11,18 @@ internal static class PersistenceChecks
 {
     public static void Run(string folder)
     {
-        SharedRuleChecks.Run();
-        Directory.CreateDirectory(folder);
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
         TestContext Factory() => new(new DbContextOptionsBuilder<CafeStockDbContext>().UseSqlite(connection).Options);
         using (var setup = Factory())
             setup.Database.EnsureCreated();
+        RunChecks(folder, Factory, "SQLite ilişkisel test sağlayıcısı kullanıldı. SQL Server canlı testi ayrıca gereklidir.");
+    }
+
+    internal static void RunChecks(string folder, Func<CafeStockDbContext> Factory, string providerResult)
+    {
+        SharedRuleChecks.Run();
+        Directory.CreateDirectory(folder);
         var store = new SqlInventoryPersistence(Factory);
         var checks = new List<string>();
         void Assert(bool value, string text)
@@ -167,6 +172,12 @@ internal static class PersistenceChecks
             }
         };
         var source = new InventoryArchive(data, new() { product }, accounts);
+        string sourceBackup = Path.Combine(folder, "sample-source-backup.json");
+        File.WriteAllText(sourceBackup, System.Text.Json.JsonSerializer.Serialize(source));
+        var restoredSource = System.Text.Json.JsonSerializer.Deserialize<InventoryArchive>(File.ReadAllText(sourceBackup))
+            ?? throw new InvalidDataException("Örnek kaynak yedeği okunamadı.");
+        SqlInventoryPersistence.Verify(source, restoredSource);
+        checks.Add("Aktarım öncesi ayrı örnek kaynak yedeği yazıldı ve geri okunarak doğrulandı");
         var prepared = SingleBranchImport.Prepare(source);
         Assert(prepared.Inventory.Branches.Single().Name == "Elazığ" && prepared.Inventory.Employees.Count == 2 && prepared.Inventory.Employees.All(e => e.AssignedBranches.SequenceEqual(new[] { "Elazığ" })), "Tek Elazığ; bütün personeller ve görevleri korundu");
         Assert(source.Inventory.Branches.Count == 2 && source.Inventory.Employees[0].Branches[0] == "İnegöl", "Kaynak kayıtlar değişmedi");
@@ -243,7 +254,7 @@ internal static class PersistenceChecks
         }
 
         MobilePersistenceChecks.Run(store, checks);
-        File.WriteAllLines(Path.Combine(folder, "result.txt"), checks.Append("GEÇTİ — SQLite ilişkisel test sağlayıcısı kullanıldı. SQL Server canlı testi ayrıca gereklidir."));
+        File.WriteAllLines(Path.Combine(folder, "result.txt"), checks.Append("GEÇTİ — " + providerResult));
         Console.WriteLine(string.Join(Environment.NewLine, checks));
     }
 

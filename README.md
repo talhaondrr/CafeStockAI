@@ -39,7 +39,7 @@ Yerel ridge regresyon modeli tüketim eğilimi ve hafta günü etkilerini öğre
 - DatabaseTool: --check-persistence <klasör>; ayrı SQLite ilişkisel sağlayıcısında aktarım, CRUD, bakiye, hesap hash/salt, FK, rollback, eski sürüm ve geri yükleme kontrolleri. Bu, SQL Server canlı testinin yerine geçmez.
 - DatabaseTool: --probe; bağlantıyı CAFESTOCK_SQL_CONNECTION ortam değişkeninden okur. Değeri repoya yazılmaz.
 
-Kod derlendi, model ve ilişkisel test sağlayıcısı kontrolleri geçti. Ajan ortamından yerel SQL Express'e erişim engeli sürdüğü için kullanıcının SQL Server'ında migration/aktarım ve canlı CRUD henüz doğrulanmış sayılmaz. Bağlantı ekranı bu son adımı kullanıcının Windows oturumunda yapar.
+Çözüm derlendi. SQLite kontrolleri ve gerçek SQL Server Express üzerinde yeni, ayrı test veritabanında migration, aktarım, ilişkiler, bakiyeler, eski sürüm reddi ve geri yükleme kontrolleri geçti. Gerçek işletme kayıtlarının aktarımı ayrıca kabul testi gerektirir. Sonuçlar: [SQL doğrulaması](docs/SQL-DOGRULAMA.md). DatabaseTool `--check-sql <klasör>` komutu yalnız yerel sunucuda yeni test veritabanı oluşturur; bağlantıyı ortam değişkeninden okur.
 
 ## Ders şartları
 
@@ -55,7 +55,7 @@ Sayım ekranı ve güncel stok raporu, Excel kaynağındaki kategori ve ürün s
 - Kurulu DevExpress lisansı değerlendirme sürümüdür. Deneme ekranında 9 Kasım 2026 bitişi görülmüştür. Lisans uyarısı kaldırılmaz veya gizlenmez; teslim tarihi için geçerli lisans kullanıcı hesabından doğrulanmalıdır. Değerlendirme DLL'leri GitHub'a veya yeni dağıtım paketine eklenmez.
 - Visual Studio'da DevExpress yerel paket kaynağı (kurulumun Components/System/Components/packages klasörü) ya da yetkili DevExpress NuGet kaynağı etkin olmalıdır. Besleme anahtarını kaynak koda eklemeyin.
 - Girişte SQL kurulum düğmesi kaldırıldı. Genel yetkili kullanıcı Ayarlar → Veritabanı bağlantısı ile kurulum yapabilir. Ayarlar → SQL bağlantısını kontrol et gerçek SQL snapshot'ından kayıt adetlerini okur; veri değiştirmez.
-- Canlı SQL Server bağlantısı agent ortamından doğrulanamadı. Kaydedilmiş bağlantı dosyası tek başına veri aktarımının doğrulaması değildir. SQL kontrolü ve ekle/güncelle → yeniden aç senaryosu normal uygulamada çalıştırılmalıdır.
+- SQL Server bağlantısı ve ayrı veritabanındaki sentetik aktarım doğrulandı. Kaydedilmiş bağlantı dosyası tek başına gerçek işletme verilerinin aktarımını doğrulamaz; bu kabul adımı normal uygulamada ayrıca yapılmalıdır.
 - Tamamlanan DevExpress özellik testinde kullanıcı girişleri, yetkiler, sayım onayı, çizelgede ürün sayısı, hücre girişleri, toplamlar ve filtrede taslak korunumu geçti. Güncel görünüm kontrolünde 12 form iki pencere boyutunda açıldı; yönetim sekmeleri ve rapor türleriyle 32 görüntü incelendi. Boyut değişiminde 99 ürün ve 7.5 sayım değeri korundu. Ayrıntılar docs/EKRAN-KONTROLU.md dosyasında.
 - SQLite yalnız ayrı ilişkisel kalıcılık testlerinde kullanılır; üretim veritabanı SQL Server Express'tir.
 
@@ -66,5 +66,5 @@ Personel sayım gönderir; müdürler onay/ret ve analiz yapar. İşletme sahibi
 
 Ayrıntılar: [Mobil kullanım](docs/MOBIL-KULLANIM.md).
 
-## 21 Aralık 2026 ortam doğrulaması
-Visual Studio Community 2026 18.13.2 kurulumu ve çözüm açılışı doğrulandı. Giriş ve Sayım tasarım görünümleri açıldı; Sayım'ın veri modeli ayrı dosyaya taşındı. Gerçek 125/150 yüzde DPI testleri ve geçerli DevExpress lisansı halen bekliyor. Ayrıntılar [ortam kontrolü](docs/VS2026-DEVEXPRESS-KONTROLU.md) dosyasında.
+## 23–24 Aralık 2026 ortam doğrulaması
+Visual Studio Community 2026 18.13.2 içinde 12 formun Designer açma ve kaydetme kontrolü tamamlandı. Kaydetmede kaybolan tablo sütunları düzeltildi; son kaynakla davranış testi geçti. Gerçek %125/%150 DPI kontrolleri tamamlandı. Geçerli DevExpress teslim lisansı halen kullanıcı hesabıyla doğrulanmalı. Ayrıntılar [ortam kontrolü](docs/VS2026-DEVEXPRESS-KONTROLU.md) dosyasında.

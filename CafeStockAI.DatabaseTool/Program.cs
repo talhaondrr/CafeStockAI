@@ -3,6 +3,9 @@ using CafeStockAI.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
+if (args.Length == 2 && args[0] == "--check-sql")
+    return SqlServerChecks.Run(args[1]);
+
 if (args.Length == 2 && args[0] == "--check-persistence")
 {
     PersistenceChecks.Run(args[1]);
@@ -34,7 +37,7 @@ if (args.Length != 2 || args[0] != "--schema")
         }
     }
 
-    Console.WriteLine("Kullanım: --schema <sql-dosyası> | --probe");
+    Console.WriteLine("Kullanım: --schema <sql-dosyası> | --probe | --check-persistence <sonuç-klasörü> | --check-sql <sonuç-klasörü>");
     return 2;
 }
 

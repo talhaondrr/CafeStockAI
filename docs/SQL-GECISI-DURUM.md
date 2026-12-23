@@ -25,7 +25,7 @@ Kullanıcının CSV'sinde Alerts, Areas, Balances, Branches, CountLines, Counts,
 - SQL Server modelinden şema/migration üretimi: geçti.
 - Ayrı SQLite ilişkisel test sağlayıcısında: tüm personelleri koruma, görev/telefon/tarih karşılaştırması, eski alanları birleştirme, farklı şube stoğunu dışarıda bırakma, kaynakların değişmemesi, idempotent import, hash/salt korunması, ürün güncelleme, sayım ve fark hareketi, FK hatasında rollback, eski sürüm koruması, pasif personel geçmişi, SQL arşivi geri yükleme ve uyumsuz yedekte rollback test edildi.
 - Desktop kontrolleri: giriş/yetki, sayım onayı, stok, rapor, AI, yedek, miktar biçimi ve Elazığ ekranları kontrol edildi.
-- **Gerçek SQL Server üzerinde migration/aktarım ve canlı CRUD henüz doğrulanmadı.** Ajan ortamı yerel SQL Express'e erişemiyor; SSMS bağlantısı kullanıcı oturumunda başarılı. Son doğrulama uygulamanın bağlantı ekranından yapılacak.
+- **23–24 Aralık 2026:** gerçek SQL Server Express üzerinde yeni ve ayrı test DB'sinde migration, örnek aktarım, güncelleme, sayım/hesap servisleri ve geri yükleme doğrulandı. 17 cafestock tablosu ve 24 dış anahtar sorgulandı; migration öncesindeki dbo test kaydı korundu. İlk komutlarda örnek adındaki ters eğik çizginin kaybolması düzeltildikten sonra ajan bağlantısı da başarılı oldu. Gerçek kullanıcı kayıtlarının normal uygulamayla aktarımı ve canlı ekran kabulü ayrıca yapılmalıdır. Ayrıntılar: [SQL-DOGRULAMA.md](SQL-DOGRULAMA.md).
 
 SQLite yalnız test sağlayıcısıdır. Üretim veritabanı SQL Server'dır; SQLite testinin geçmesi SQL Server davranışlarının tamamının doğrulandığı anlamına gelmez. SQL Server migration scripti cafestock şemasında çalışır; gerçek kullanıcı veritabanında elle çalıştırmak yerine uygulamadaki bağlantı akışı kullanılmalıdır.
 
@@ -33,4 +33,4 @@ SQLite yalnız test sağlayıcısıdır. Üretim veritabanı SQL Server'dır; SQ
 
 Uygulamayı kapatıp güncel çözümü derleyin; CafeStockAI.Desktop başlangıç projesi olsun. Giriş ekranındaki Elazığ • SQL bağlantısı düğmesinde SSMS'de bağlandığınız sunucu adı ve CafeStockAI veritabanını seçin. Bağlan ve Elazığ'a aktar düğmesi, mevcut masaüstü kayıtlarını yedekleyip SQL'e aktarır. Başarılı mesajından sonra giriş yapın. SSMS'de Tablolar'ı yenileyince cafestock önekli tablolar görünür; dbo tabloları kalır.
 
-DevExpress dönüşümü bu SQL aşamasına dahil edilmedi; lisans/deneme zamanlaması bekliyor.
+Masaüstünde gerçek DevExpress 26.1.5 kullanılıyor; değerlendirme lisansı dolmuş olduğundan teslim lisansı kullanıcı hesabından ayrıca doğrulanmalıdır.

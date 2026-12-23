@@ -62,6 +62,9 @@ Bir günün işi bitmediyse sonraki gün önce kalan işi ve takvime etkisini de
 
 ## Tamamlanma takibi
 
+- 23–24 Aralık güncellemesi: Kalan 12 Designer açma/kaydetme kontrolü ve son davranış testi tamamlandı. %125/%150 kontrolleri önceki başarılı koşularla belgeli. DevExpress lisansı kullanıcı hesabıyla doğrulanmayı bekliyor.
+- 23 Aralık SQL görevi: Gerçek SQL Express üzerinde yeni ve ayrı test veritabanında migration, sentetik aktarım, 17 tablo/24 FK, bakiyeler, dbo koruması ve geri yükleme doğrulandı. SQLite kontrolleri de geçti. Gerçek işletme kayıtlarının kabul aktarımı ayrı adımdır. Ayrıntılar: SQL-DOGRULAMA.md. Bu sonuçlar 24 Aralık ekran/CRUD görevinin tamamlandığı anlamına gelmez.
+
 - 20 Aralık performans çalışması tamamlandı. Tekrarlanabilir ölçüm, tahmin eşitliği ve ilişkisel test sonuçları docs/PERFORMANS.md dosyasında; commit 0ff45ff.
 - 21 Aralık masaüstü görünüm işi 20 Aralık'ta erkenden yapıldı. 12 form, iki pencere boyutu, yönetim sekmeleri ve rapor türleri incelendi. Sonuçlar docs/EKRAN-KONTROLU.md dosyasında. Farklı DPI ve VS Designer kontrolü 22 Aralık göreviyle birlikte ilerletilecek.
 - Sonraki günlük hatırlatma, tamamlanan bu iki işi tekrar etmek yerine 22 Aralık görevini önerebilir.

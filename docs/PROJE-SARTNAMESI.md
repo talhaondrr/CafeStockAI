@@ -1,20 +1,20 @@
 # Şartnameye uyum — CafeStock AI
 
-Kaynak: Kullanıcının paylaştığı 4 sayfalık “Nesne Tabanlı Programlama — Dönem Projesi Yönergesi”. Durum tarihi: 16 Ekim 2026. Bu belge hedefleri ve mevcut durumu ayırır; tamamlanmamış işleri tamamlanmış saymaz.
+Kaynak: Kullanıcının paylaştığı 4 sayfalık “Nesne Tabanlı Programlama — Dönem Projesi Yönergesi”. İlk durum tarihi: 16 Ekim 2026; son doğrulama: 23–24 Aralık 2026. Bu belge hedefleri ve mevcut durumu ayırır; tamamlanmamış işleri tamamlanmış saymaz.
 
 ## Zorunlu şartlar ve mevcut durum
 
 | Şart | Mevcut uygulama | Gerekli uyarlama |
 |---|---|---|
 | Bireysel C# Windows Forms | C# / .NET 8 WinForms | Korunacak; öğrenci mimariyi açıklayabilmeli |
-| Visual Studio 2026 | VS Community 2026 18.13.2 kurulumu, çözüm açılışı ve VS MSBuild derlemesi doğrulandı | Giriş/Sayım Designer açıldı; diğer Designer kaydetme kontrolleri ve farklı DPI testi bekliyor |
+| Visual Studio 2026 | VS Community 2026 18.13.2 kurulumu, çözüm açılışı ve VS MSBuild derlemesi doğrulandı | 12 form Designer açma/kaydetme ve gerçek %125/%150 DPI kontrolleri tamamlandı |
 | DevExpress | Gerçek DevExpress.Win.Grid 26.1.5, XtraForm ve GridControl/GridView var | Deneme süresi dolmuş; teslim lisansı kullanıcı hesabından doğrulanmalı |
-| Access dışı veritabanı | SQL Server Express + EF Core ilişkisel model ve aktarım kodu var | Canlı SQL Server doğrulaması bekliyor |
-| CRUD ve ilişkili tablolar | İşlevler var, ilişkisel DB yok | İşlemler veritabanı üzerinden çalışmalı; PK/FK ve doğrulamalar |
+| Access dışı veritabanı | SQL Server Express + EF Core ilişkisel model ve aktarım kodu var | Ayrı SQL Express test veritabanında doğrulandı; gerçek veri kabul aktarımı bekliyor |
+| CRUD ve ilişkili tablolar | 17 ilişkisel tablo ve 24 FK; ayrı SQL üzerinde kalıcılık ve servis kontrolleri geçti | İşlemler veritabanı üzerinden çalışmalı; PK/FK ve doğrulamalar |
 | OOP kavramları | Sınıflar, IInventoryPage, List/Dictionary, form kalıtımı, QuantityInput override, try/catch var | İş mantığı/veri erişimi ayrılmalı; domain doğrulaması ve servis arayüzleri geliştirilmeli |
 | Kullanıcı doğrulaması ve hata mesajları | Mevcut | DB/DevExpress geçişinde korunacak |
 | Yapay zekâ | Yerel ridge regresyon; trend/hafta günü, 7 gün tahmin, ayrılan test günleri ve MAE | Veri SQL'den alınmalı; model ve ölçümler rapor/demo ile açıklanmalı |
-| GitHub ve süreç geçmişi | Yerel commitler var; son gönderim kimlik erişimi yüzünden tamamlanmadı | Push doğrulaması, sonraki işler için düzenli gerçek commitler |
+| GitHub ve süreç geçmişi | GitHub üzerinde gerçek geliştirme commitleri mevcut | Push doğrulaması, sonraki işler için düzenli gerçek commitler |
 | README | Çalışan yerel sürüm anlatılıyor | Yeni teknolojiler gerçekten devreye girdikçe güncellenecek |
 | Yazılı rapor | Teslim raporu henüz yok | Aşağıdaki rapor kapsamı hazırlanacak |
 | Canlı sunum/demo | Ekranlar ve tanılama kontrolleri mevcut | Senaryo, teknik açıklama ve teslim ortamında prova |
@@ -42,7 +42,7 @@ Yapay zekâ için 5. bölümdeki “opsiyonel/bonus” ifadesi, ana tablo, 2.5 v
 
 ## Veri modeli
 
-ER taslağı: VERITABANI-TASARIMI.md. Bu tasarım şu an çalışır SQL altyapısı değildir; EF Core eşlemeleri ve migration ile uygulanıp test edilecek.
+ER taslağı: VERITABANI-TASARIMI.md. EF Core eşlemeleri ve migration uygulandı; ayrı SQL Express veritabanında doğrulandı. Sonuçlar SQL-DOGRULAMA.md dosyasında.
 
 ## Teslim raporu
 
@@ -66,4 +66,4 @@ Demo: yetkili/yetkisiz giriş; ürün/personel/şube CRUD; çoklu şube atama; s
 DevExpress lisansı yok, kullanıcı hesabı olabilir. Vize başlangıcı 9 Kasım 2026; proje için kesin teslim tarihi bildirilmedi, finaller de olası. 16 Ekim'den 9 Kasım'a 24 gün vardır; 30 günlük deneme bu aralığa yeter, belirsiz final tarihine yeteceği varsayılamaz. Deneme koşulları/uyumlu sürüm kurulurken resmi kaynaklardan kontrol edilir.
 
 ## 17 Ekim güncellemesi
-Kullanıcı kapsamı yalnız Elazığ olarak sadeleştirdi. Bütün personeller ve roller/ürünler korunuyor; çoklu şube ertelendi. SQL geçiş kodları ve migration eklendi; canlı SQL Server doğrulaması bekliyor. Güncel durum: SQL-GECISI-DURUM.md.
+Kullanıcı kapsamı yalnız Elazığ olarak sadeleştirdi. Bütün personeller ve roller/ürünler korunuyor; çoklu şube ertelendi. SQL geçiş kodları ve migration eklendi; ayrı SQL Express testleri geçti; gerçek işletme verilerinin kabul aktarımı bekliyor. Güncel durum: SQL-GECISI-DURUM.md.
