@@ -9,6 +9,14 @@ public partial class FrmProducts : DevExpress.XtraEditors.XtraForm, IInventoryPa
     public FrmProducts()
     {
         InitializeComponent();
+        grid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        grid.Columns.AddRange(imageColumn,
+            new DataGridViewTextBoxColumn { DataPropertyName = "Name", HeaderText = "Ürün adı", FillWeight = 180 },
+            new DataGridViewTextBoxColumn { DataPropertyName = "Category", HeaderText = "Kategori", FillWeight = 120 },
+            new DataGridViewTextBoxColumn { DataPropertyName = "UnitDisplay", HeaderText = "Birim", FillWeight = 65 },
+            new DataGridViewTextBoxColumn { DataPropertyName = "MinimumStock", HeaderText = "Kritik stok", FillWeight = 65 });
+        productSheet.Dock = DockStyle.Fill;
         ConfigureAppearance();
         CoffeePageStyle.MakeScrollable(this, layout);
         searchDelay.Tick += (_, _) =>

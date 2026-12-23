@@ -9,6 +9,14 @@ public partial class FrmStockMovements : DevExpress.XtraEditors.XtraForm, IInven
     public FrmStockMovements()
     {
         InitializeComponent();
+        grid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        foreach (var (property, title) in new[]
+        {
+            ("Tarih", "Tarih"), ("Ürün", "Ürün"), ("Depo", "Şube / alan"),
+            ("İşlem", "İşlem"), ("Miktar", "Miktar"), ("Birim", "Birim"), ("Açıklama", "Açıklama")
+        })
+            grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = property, HeaderText = title });
         ConfigureAppearance();
         CoffeePageStyle.MakeScrollable(this, layout);
         QuantityText.Setup(this);

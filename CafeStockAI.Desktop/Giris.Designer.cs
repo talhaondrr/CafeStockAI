@@ -1,4 +1,4 @@
-﻿namespace CafeStockAI.Desktop
+namespace CafeStockAI.Desktop
 {
     partial class FrmLogin
     {
@@ -7,8 +7,6 @@
         private void InitializeComponent()
         {
             databaseButton = new Button();
-            databaseButton.Name="databaseButton";databaseButton.Text="Elazığ • SQL bağlantısı";databaseButton.Dock=DockStyle.Fill;databaseButton.Height=26;databaseButton.Font=new Font("Segoe UI",9F);databaseButton.FlatStyle=FlatStyle.Flat;databaseButton.BackColor=Color.FromArgb(112,74,45);databaseButton.ForeColor=Color.White;
-
             root = new TableLayoutPanel();
             pnlBrand = new Panel();
             brandLayout = new TableLayoutPanel();
@@ -39,6 +37,21 @@
             loginCard.SuspendLayout();
             formLayout.SuspendLayout();
             SuspendLayout();
+            //
+            // databaseButton
+            //
+            databaseButton.BackColor = Color.FromArgb(112, 74, 45);
+            databaseButton.Dock = DockStyle.Fill;
+            databaseButton.FlatStyle = FlatStyle.Flat;
+            databaseButton.Font = new Font("Segoe UI", 9F);
+            databaseButton.ForeColor = Color.White;
+            databaseButton.Location = new Point(0, 0);
+            databaseButton.Name = "databaseButton";
+            databaseButton.Size = new Size(75, 26);
+            databaseButton.TabIndex = 0;
+            databaseButton.Text = "Elazığ • SQL bağlantısı";
+            databaseButton.UseVisualStyleBackColor = false;
+            databaseButton.Visible = false;
             //
             // root
             //
@@ -199,7 +212,6 @@
             formLayout.Controls.Add(showPassword, 0, 7);
             formLayout.Controls.Add(btnLogin, 0, 8);
             formLayout.Controls.Add(errorLabel, 0, 9);
-            databaseButton.Visible = false;
             formLayout.Dock = DockStyle.Fill;
             formLayout.Location = new Point(35, 35);
             formLayout.Name = "formLayout";
@@ -306,18 +318,19 @@
             // btnLogin
             //
             btnLogin.Appearance.BackColor = Color.FromArgb(112, 74, 45);
-            btnLogin.Cursor = Cursors.Hand;
-            btnLogin.Dock = DockStyle.Top;
-            btnLogin.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            btnLogin.Appearance.Options.UseBackColor = true;
             btnLogin.Appearance.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             btnLogin.Appearance.ForeColor = Color.White;
+            btnLogin.Appearance.Options.UseBackColor = true;
+            btnLogin.Appearance.Options.UseFont = true;
+            btnLogin.Appearance.Options.UseForeColor = true;
+            btnLogin.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            btnLogin.Cursor = Cursors.Hand;
+            btnLogin.Dock = DockStyle.Top;
             btnLogin.Location = new Point(3, 330);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(469, 44);
             btnLogin.TabIndex = 3;
             btnLogin.Text = "Giriş yap  →";
-            btnLogin.Appearance.Options.UseForeColor = true;
             btnLogin.Click += btnLogin_Click;
             //
             // errorLabel
@@ -344,13 +357,15 @@
             // FrmLogin
             //
             AcceptButton = btnLogin;
+            AccessibleName = "CafeStock giriş";
+            Appearance.ForeColor = Color.FromArgb(62, 43, 28);
+            Appearance.Options.UseFont = true;
+            Appearance.Options.UseForeColor = true;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 237, 227);
             ClientSize = new Size(1180, 780);
             Controls.Add(root);
             Font = new Font("Segoe UI", 10F);
-            ForeColor = Color.FromArgb(62, 43, 28);
             MinimumSize = new Size(1080, 720);
             Name = "FrmLogin";
             StartPosition = FormStartPosition.CenterScreen;

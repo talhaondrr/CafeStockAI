@@ -15,7 +15,10 @@ Kurulum yolu Program Files/Microsoft Visual Studio/18/Community. Bu kurulumun MS
 - Form SubType tanımları izlenen csproj dosyasına eklendi. Başka bilgisayarda yalnız Git dışında kalan csproj.user dosyasına bağımlı olunmaz.
 - Düzeltmeden sonra FrmStockCount tasarım görünümü VS 2026 içinde açıldı.
 - Sayım Designer kaydı sırasında yerel değişken ve object initializer ile oluşturulan kontrollerin özelliklerinin kaybolabildiği görüldü. Oluşan aday kaynak bin/vs2026-check/designer-backup altında korundu; contentHost, sheet ve viewButton için açık alan/özellik atamaları kullanıldı.
-- Bu kontrol, bütün formların Designer üzerinden düzenleme/kaydetme turunun geçtiği anlamına gelmez. Diğer formlar ve sayımın son kaynak biçiminin tekrar kaydetme turu ayrıca denetlenmelidir.
+- 23–24 Aralık'ta 12 formun tamamı gerçek VS 2026 Designer içinde açılıp düzenlenerek kaydedildi: Dashboard, Products, StockMovements, StockCount, Employees, Analysis, Reports, Operations, Settings, Warehouses, Giris ve DatabaseSetup.
+- Kaydetme sırasında kaybolan veri sütunları çalışma zamanı kurulumuna taşındı; otomatik sütun üretimi kapatıldı. Operations ve DatabaseSetup kontrol kurulumları Designer'ın okuyup yazabildiği açık özellik atamalarına dönüştürüldü. Giriş formunun ölçek tabanı 7,17 olarak korundu.
+- Son kaynakla `--check-features` davranış testi geçti. Sütun bağları, gizli kimliklerin korunması, personel görevleri, üç rapor türü ve liste/çizelge geçişinde 7.5 sayım değerinin korunması denetlendi. Test gerçek veri yerine ayrı örnek kayıtlar kullandı. Kanıt: `CafeStockAI.Desktop/bin/designer-check-23/features-complete/result.txt`; sonuç: `TÜM KONTROLLER GEÇTİ`.
+- Son çözüm derlemesi sıfır hatayla tamamlandı; DevExpress DX1000 değerlendirme lisansı uyarısı sürüyor. Designer'ın açılması geçerli teslim lisansı anlamına gelmez.
 
 ## Gerçek DevExpress bileşenleri ve paketler
 

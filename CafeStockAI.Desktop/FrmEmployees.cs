@@ -6,6 +6,14 @@ public partial class FrmEmployees : DevExpress.XtraEditors.XtraForm, IInventoryP
     public FrmEmployees()
     {
         InitializeComponent();
+        grid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        foreach (var (property, title, weight) in new[]
+        {
+            ("Name", "Ad Soyad", 120F), ("Role", "Görev", 115F), ("BranchesDisplay", "Şubeler", 80F),
+            ("Phone", "Telefon", 140F), ("HireDateDisplay", "İşe Giriş", 100F)
+        })
+            grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = property, HeaderText = title, FillWeight = weight });
         CoffeePageStyle.Apply(this, titleLabel, saveButton);
         layout.RowStyles[0].Height = LogicalToDeviceUnits(78);
         layout.RowStyles[1].Height = 0;

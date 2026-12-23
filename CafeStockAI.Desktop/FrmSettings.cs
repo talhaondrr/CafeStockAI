@@ -4,6 +4,11 @@ public partial class FrmSettings : DevExpress.XtraEditors.XtraForm, IInventoryPa
     public FrmSettings()
     {
         InitializeComponent();
+        grid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        grid.Columns.AddRange(
+            new DataGridViewTextBoxColumn { DataPropertyName = "Ayar", HeaderText = "Bilgi" },
+            new DataGridViewTextBoxColumn { DataPropertyName = "Değer", HeaderText = "Değer" });
         CoffeePageStyle.Apply(this, titleLabel, saveButton);
         layout.RowStyles[2].Height = LogicalToDeviceUnits(90);
         grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;

@@ -1,4 +1,4 @@
-﻿namespace CafeStockAI.Desktop
+namespace CafeStockAI.Desktop
 {
     partial class FrmProducts
     {
@@ -35,9 +35,10 @@
             deleteButton = new Button();
             search = new TextBox();
             categoryFilter = new ComboBox();
+            productSheet = new StockSheet();
+            status = new Label();
             grid = new DataGridView();
             imageColumn = new DataGridViewImageColumn();
-            status = new Label();
             layout.SuspendLayout();
             editor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)minimum).BeginInit();
@@ -53,7 +54,6 @@
             layout.Controls.Add(mode, 0, 1);
             layout.Controls.Add(editor, 0, 2);
             layout.Controls.Add(actions, 0, 3);
-            productSheet = new StockSheet { Dock = DockStyle.Fill, Name = "productSheet" };
             layout.Controls.Add(productSheet, 0, 4);
             layout.Controls.Add(status, 0, 5);
             layout.Dock = DockStyle.Fill;
@@ -132,7 +132,8 @@
             codeLabel.Name = "codeLabel";
             codeLabel.Size = new Size(75, 19);
             codeLabel.TabIndex = 0;
-            codeLabel.Text = "Ürün kodu"; codeLabel.Visible = false; code.Visible = false;
+            codeLabel.Text = "Ürün kodu";
+            codeLabel.Visible = false;
             //
             // code
             //
@@ -141,6 +142,7 @@
             code.Name = "code";
             code.Size = new Size(150, 25);
             code.TabIndex = 1;
+            code.Visible = false;
             //
             // nameLabel
             //
@@ -268,6 +270,25 @@
             categoryFilter.Size = new Size(200, 25);
             categoryFilter.TabIndex = 4;
             //
+            // productSheet
+            //
+            productSheet.BackColor = Color.FromArgb(243, 237, 227);
+            productSheet.Location = new Point(23, 319);
+            productSheet.Name = "productSheet";
+            productSheet.Size = new Size(150, 150);
+            productSheet.TabIndex = 4;
+            //
+            // status
+            //
+            status.AutoSize = true;
+            status.ForeColor = Color.FromArgb(124, 102, 80);
+            status.Location = new Point(20, 666);
+            status.Margin = new Padding(0, 10, 0, 0);
+            status.Name = "status";
+            status.Size = new Size(98, 19);
+            status.TabIndex = 5;
+            status.Text = "Toplam 0 ürün";
+            //
             // grid
             //
             grid.AllowUserToAddRows = false;
@@ -289,11 +310,7 @@
             grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             grid.ColumnHeadersHeight = 42;
             grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            grid.Columns.AddRange(new DataGridViewColumn[] { imageColumn,
-                new DataGridViewTextBoxColumn { DataPropertyName = "Name", HeaderText = "Ürün adı", FillWeight = 180 },
-                new DataGridViewTextBoxColumn { DataPropertyName = "Category", HeaderText = "Kategori", FillWeight = 120 },
-                new DataGridViewTextBoxColumn { DataPropertyName = "UnitDisplay", HeaderText = "Birim", FillWeight = 65 },
-                new DataGridViewTextBoxColumn { DataPropertyName = "MinimumStock", HeaderText = "Kritik stok", FillWeight = 65 } });
+            grid.Columns.AddRange(new DataGridViewColumn[] { imageColumn });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = SystemColors.Window;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 10F);
@@ -329,29 +346,18 @@
             imageColumn.ReadOnly = true;
             imageColumn.Width = 76;
             //
-            // status
-            //
-            status.AutoSize = true;
-            status.ForeColor = Color.FromArgb(124, 102, 80);
-            status.Location = new Point(20, 666);
-            status.Margin = new Padding(0, 10, 0, 0);
-            status.Name = "status";
-            status.Size = new Size(98, 19);
-            status.TabIndex = 5;
-            status.Text = "Toplam 0 ürün";
-            //
             // FrmProducts
             //
+            Appearance.Options.UseFont = true;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 237, 227);
             ClientSize = new Size(1084, 711);
             Controls.Add(layout);
             Font = new Font("Segoe UI", 10F);
             MinimumSize = new Size(950, 650);
             Name = "FrmProducts";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "CafeStock AI - Ürün Yönetimi";
+            Text = "CafeStock AI - Ürünler ve Stok";
             Shown += FrmProducts_Shown;
             layout.ResumeLayout(false);
             layout.PerformLayout();
@@ -381,16 +387,12 @@
         private TextBox code;
         private TextBox productName;
         private ComboBox unit;
-        private NumericUpDown minimum;
         private Button newButton;
         private Button saveButton;
         private Button deleteButton;
         private TextBox search;
         private DataGridView grid;
         private Label status;
-
-
-
-
+        private QuantityInput minimum;
     }
 }

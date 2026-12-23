@@ -1,4 +1,4 @@
-﻿namespace CafeStockAI.Desktop { partial class FrmReports {
+namespace CafeStockAI.Desktop { partial class FrmReports {
 private System.ComponentModel.IContainer components = null;
 protected override void Dispose(bool disposing) { if (disposing && components != null) components.Dispose(); base.Dispose(disposing); }
         private void InitializeComponent()
@@ -19,13 +19,26 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             toInputLabel = new Label();
             toInput = new DateTimePicker();
             actions = new FlowLayoutPanel();
+            viewButton = new Button();
             refreshButton = new Button();
             exportButton = new Button();
+            contentHost = new Panel();
             grid = new DataGridView();
+            colTarih = new DataGridViewTextBoxColumn();
+            colUrun = new DataGridViewTextBoxColumn();
+            colSube = new DataGridViewTextBoxColumn();
+            colIslem = new DataGridViewTextBoxColumn();
+            colBar = new DataGridViewTextBoxColumn();
+            colDepotQuantity = new DataGridViewTextBoxColumn();
+            colMiktar = new DataGridViewTextBoxColumn();
+            colBirim = new DataGridViewTextBoxColumn();
+            colAciklama = new DataGridViewTextBoxColumn();
+            sheet = new StockSheet();
             statusLabel = new Label();
             layout.SuspendLayout();
             editor.SuspendLayout();
             actions.SuspendLayout();
+            contentHost.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
             SuspendLayout();
             //
@@ -37,9 +50,7 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             layout.Controls.Add(descriptionLabel, 0, 1);
             layout.Controls.Add(editor, 0, 2);
             layout.Controls.Add(actions, 0, 3);
-            var contentHost=new Panel {Dock=DockStyle.Fill};
-            sheet=new StockSheet {Name="sheet",Dock=DockStyle.Fill};contentHost.Controls.Add(grid);contentHost.Controls.Add(sheet);sheet.BringToFront();layout.Controls.Add(contentHost,0,4);
-            viewButton=new Button {Text="Liste görünümü",Size=new Size(145,36),BackColor=Color.FromArgb(112,74,45),ForeColor=Color.White,FlatStyle=FlatStyle.Flat};actions.Controls.Add(viewButton);
+            layout.Controls.Add(contentHost, 0, 4);
             layout.Controls.Add(statusLabel, 0, 5);
             layout.Dock = DockStyle.Fill;
             layout.Location = new Point(0, 0);
@@ -178,6 +189,7 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             //
             // actions
             //
+            actions.Controls.Add(viewButton);
             actions.Controls.Add(refreshButton);
             actions.Controls.Add(exportButton);
             actions.Dock = DockStyle.Fill;
@@ -186,13 +198,20 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             actions.Size = new Size(1038, 44);
             actions.TabIndex = 3;
             //
+            // viewButton
+            //
+            viewButton.Location = new Point(3, 3);
+            viewButton.Name = "viewButton";
+            viewButton.Size = new Size(75, 23);
+            viewButton.TabIndex = 0;
+            //
             // refreshButton
             //
             refreshButton.BackColor = Color.FromArgb(112, 74, 45);
             refreshButton.FlatAppearance.BorderSize = 0;
             refreshButton.FlatStyle = FlatStyle.Flat;
             refreshButton.ForeColor = Color.White;
-            refreshButton.Location = new Point(3, 3);
+            refreshButton.Location = new Point(84, 3);
             refreshButton.Name = "refreshButton";
             refreshButton.Size = new Size(145, 36);
             refreshButton.TabIndex = 0;
@@ -206,13 +225,22 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             exportButton.FlatAppearance.BorderSize = 0;
             exportButton.FlatStyle = FlatStyle.Flat;
             exportButton.ForeColor = Color.White;
-            exportButton.Location = new Point(154, 3);
+            exportButton.Location = new Point(235, 3);
             exportButton.Name = "exportButton";
             exportButton.Size = new Size(145, 36);
             exportButton.TabIndex = 1;
             exportButton.Text = "CSV dışa aktar";
             exportButton.UseVisualStyleBackColor = false;
             exportButton.Click += Export_Click;
+            //
+            // contentHost
+            //
+            contentHost.Controls.Add(grid);
+            contentHost.Controls.Add(sheet);
+            contentHost.Location = new Point(23, 340);
+            contentHost.Name = "contentHost";
+            contentHost.Size = new Size(200, 100);
+            contentHost.TabIndex = 4;
             //
             // grid
             //
@@ -233,37 +261,79 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            grid.Columns.AddRange(new DataGridViewColumn[] { colTarih, colUrun, colSube, colIslem, colBar, colDepotQuantity, colMiktar, colBirim, colAciklama });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(40, 40, 40);
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(234, 219, 199);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(98, 71, 50);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
             grid.DefaultCellStyle = dataGridViewCellStyle3;
-            grid.AutoGenerateColumns=false;
-            grid.Columns.Clear();
-colTarih=new DataGridViewTextBoxColumn {DataPropertyName="Tarih",HeaderText="Tarih"};
-colUrun=new DataGridViewTextBoxColumn {DataPropertyName="Ürün",HeaderText="Ürün"};
-colSube=new DataGridViewTextBoxColumn {DataPropertyName="Depo",HeaderText="Şube / alan"};
-colIslem=new DataGridViewTextBoxColumn {DataPropertyName="İşlem",HeaderText="İşlem"};
-colBar=new DataGridViewTextBoxColumn {DataPropertyName="Bar",HeaderText="Bar"};
-colDepotQuantity=new DataGridViewTextBoxColumn {DataPropertyName="DepoMiktar",HeaderText="Depo"};
-colMiktar=new DataGridViewTextBoxColumn {DataPropertyName="Miktar",HeaderText="Miktar"};
-colBirim=new DataGridViewTextBoxColumn {DataPropertyName="Birim",HeaderText="Birim"};
-colAciklama=new DataGridViewTextBoxColumn {DataPropertyName="Açıklama",HeaderText="Açıklama"};
-grid.Columns.AddRange(new DataGridViewColumn[]{colTarih,colUrun,colSube,colIslem,colBar,colDepotQuantity,colMiktar,colBirim,colAciklama});
-grid.Dock = DockStyle.Fill;
+            grid.Dock = DockStyle.Fill;
             grid.EnableHeadersVisualStyles = false;
-            grid.Location = new Point(23, 340);
+            grid.Location = new Point(0, 0);
             grid.MultiSelect = false;
             grid.Name = "grid";
             grid.ReadOnly = true;
             grid.RowHeadersVisible = false;
             grid.RowTemplate.Height = 34;
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            grid.Size = new Size(1038, 362);
+            grid.Size = new Size(200, 100);
             grid.TabIndex = 4;
+            //
+            // colTarih
+            //
+            colTarih.Name = "colTarih";
+            colTarih.ReadOnly = true;
+            //
+            // colUrun
+            //
+            colUrun.Name = "colUrun";
+            colUrun.ReadOnly = true;
+            //
+            // colSube
+            //
+            colSube.Name = "colSube";
+            colSube.ReadOnly = true;
+            //
+            // colIslem
+            //
+            colIslem.Name = "colIslem";
+            colIslem.ReadOnly = true;
+            //
+            // colBar
+            //
+            colBar.Name = "colBar";
+            colBar.ReadOnly = true;
+            //
+            // colDepotQuantity
+            //
+            colDepotQuantity.Name = "colDepotQuantity";
+            colDepotQuantity.ReadOnly = true;
+            //
+            // colMiktar
+            //
+            colMiktar.Name = "colMiktar";
+            colMiktar.ReadOnly = true;
+            //
+            // colBirim
+            //
+            colBirim.Name = "colBirim";
+            colBirim.ReadOnly = true;
+            //
+            // colAciklama
+            //
+            colAciklama.Name = "colAciklama";
+            colAciklama.ReadOnly = true;
+            //
+            // sheet
+            //
+            sheet.BackColor = Color.FromArgb(243, 237, 227);
+            sheet.Location = new Point(0, 0);
+            sheet.Name = "sheet";
+            sheet.Size = new Size(150, 150);
+            sheet.TabIndex = 5;
             //
             // statusLabel
             //
@@ -277,9 +347,10 @@ grid.Dock = DockStyle.Fill;
             //
             // FrmReports
             //
+            AccessibleName = "Stok raporları";
+            Appearance.Options.UseFont = true;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 237, 227);
             ClientSize = new Size(1084, 761);
             Controls.Add(layout);
             Font = new Font("Segoe UI", 10F);
@@ -291,6 +362,7 @@ grid.Dock = DockStyle.Fill;
             editor.ResumeLayout(false);
             editor.PerformLayout();
             actions.ResumeLayout(false);
+            contentHost.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)grid).EndInit();
             ResumeLayout(false);
         }
@@ -327,4 +399,5 @@ private DataGridViewTextBoxColumn colSube;
 private DataGridViewTextBoxColumn colIslem;
 private DataGridViewTextBoxColumn colBirim;
 private DataGridViewTextBoxColumn colAciklama;
-} }
+        private Panel contentHost;
+    } }

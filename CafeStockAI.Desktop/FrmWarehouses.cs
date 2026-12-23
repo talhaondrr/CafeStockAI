@@ -14,6 +14,18 @@ public partial class FrmWarehouses : DevExpress.XtraEditors.XtraForm, IInventory
     public FrmWarehouses()
     {
         InitializeComponent();
+        grid.AutoGenerateColumns = membersGrid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        membersGrid.Columns.Clear();
+        grid.Columns.AddRange(
+            new DataGridViewTextBoxColumn { DataPropertyName = "Name", HeaderText = "Şube" },
+            new DataGridViewTextBoxColumn { DataPropertyName = "Managers", HeaderText = "Şube Müdürü" },
+            new DataGridViewTextBoxColumn { DataPropertyName = "People", HeaderText = "Personel", FillWeight = 55 });
+        foreach (var (property, title) in new[]
+        {
+            ("Name", "Personel"), ("Role", "Görev"), ("HireDateDisplay", "İşe Giriş"), ("Phone", "Telefon")
+        })
+            membersGrid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = property, HeaderText = title });
         CoffeePageStyle.Apply(this, titleLabel, saveButton);
         detailTitle.ForeColor = CoffeePageStyle.Espresso;
         QuantityText.Setup(this);

@@ -12,6 +12,7 @@ public partial class FrmStockCount : DevExpress.XtraEditors.XtraForm, IInventory
     public FrmStockCount()
     {
         InitializeComponent();
+        InitializeListColumns();
         CoffeePageStyle.Apply(this, titleLabel, startButton, completeButton);
         CoffeePageStyle.Frame(layout, 4, new Padding(8));
         QuantityText.Setup(this);

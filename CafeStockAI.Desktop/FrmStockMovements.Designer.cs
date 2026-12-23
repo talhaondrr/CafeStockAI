@@ -1,4 +1,4 @@
-﻿namespace CafeStockAI.Desktop { partial class FrmStockMovements {
+namespace CafeStockAI.Desktop { partial class FrmStockMovements {
 private System.ComponentModel.IContainer components = null;
 protected override void Dispose(bool disposing) { if (disposing && components != null) components.Dispose(); base.Dispose(disposing); }
         private void InitializeComponent()
@@ -283,21 +283,12 @@ protected override void Dispose(bool disposing) { if (disposing && components !=
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(40, 40, 40);
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(234, 219, 199);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(98, 71, 50);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
             grid.DefaultCellStyle = dataGridViewCellStyle3;
-            grid.AutoGenerateColumns=false;
-            grid.Columns.Clear();
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="Tarih",HeaderText="Tarih"});
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="Ürün",HeaderText="Ürün"});
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="Depo",HeaderText="Şube / alan"});
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="İşlem",HeaderText="İşlem"});
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="Miktar",HeaderText="Miktar"});
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="Birim",HeaderText="Birim"});
-grid.Columns.Add(new DataGridViewTextBoxColumn {DataPropertyName="Açıklama",HeaderText="Açıklama"});
-grid.Dock = DockStyle.Fill;
+            grid.Dock = DockStyle.Fill;
             grid.EnableHeadersVisualStyles = false;
             grid.Location = new Point(23, 340);
             grid.MultiSelect = false;
@@ -321,9 +312,10 @@ grid.Dock = DockStyle.Fill;
             //
             // FrmStockMovements
             //
+            AccessibleName = "Stok hareketleri";
+            Appearance.Options.UseFont = true;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 237, 227);
             ClientSize = new Size(1084, 761);
             Controls.Add(layout);
             Font = new Font("Segoe UI", 10F);
@@ -355,16 +347,9 @@ private ComboBox branchInput;
 private Label typeInputLabel;
 private ComboBox typeInput;
 private Label quantityInputLabel;
-private NumericUpDown quantityInput;
 private Label noteInputLabel;
 private TextBox noteInput;
 private Button saveButton;
 private Button refreshButton;
-
-
-
-
-
-
-
-} }
+        private QuantityInput quantityInput;
+    } }

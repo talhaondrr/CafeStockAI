@@ -3,6 +3,17 @@ internal static class FeatureCheck
 {
     public static void Run(string folder)
     {
+        using var host = new Form { Text = "CafeStock davranış kontrolü", Size = new Size(400, 140) };
+        host.Shown += (_, _) => host.BeginInvoke(new Action(() =>
+        {
+            try { RunChecks(folder, host); }
+            finally { host.Close(); }
+        }));
+        System.Windows.Forms.Application.Run(host);
+    }
+
+    private static void RunChecks(string folder, Form host)
+    {
         Directory.CreateDirectory(folder);
         InventoryStore.TestDirectory = Path.Combine(folder, "data-" + Guid.NewGuid().ToString("N"));
         PageUi.Strict = true;
@@ -30,13 +41,23 @@ internal static class FeatureCheck
             throw new Exception("Engellenmedi: " + message);
         }
 
+        void BoundColumns(Form form, string gridName, params string[] properties)
+        {
+            var grid = (DataGridView)form.GetType().GetField(gridName,
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(form)!;
+            Assert(!grid.AutoGenerateColumns && grid.Columns.Cast<DataGridViewColumn>()
+                .Where(c => c is not DataGridViewImageColumn).Select(c => c.DataPropertyName).SequenceEqual(properties),
+                form.GetType().Name + ": Designer kaydı sonrası veri sütunları ve gizli kimlik koruması");
+        }
+
         void Screenshot(Form form, string name)
         {
             File.AppendAllText(Path.Combine(folder, "progress.txt"), "Ekran: " + name + Environment.NewLine);
-            form.Show();
+            form.Show(host);
             if (form is IInventoryPage page)
                 page.RefreshData();
             System.Windows.Forms.Application.DoEvents();
+            Assert(!form.IsDisposed, name + ": görüntü alınmadan form kapanmadı");
             using var bmp = new Bitmap(form.Width, form.Height);
             form.DrawToBitmap(bmp, form.ClientRectangle);
             bmp.Save(Path.Combine(folder, name + ".png"));
@@ -80,6 +101,7 @@ internal static class FeatureCheck
             Assert(Accounts.Load().Count == data.Employees.Count, "Her personel için ayrı hesap");
             Assert(!Accounts.Login("canbora", "yanlış"), "Hatalı şifre reddediliyor");
             Assert(Accounts.Login("canbora", "123456"), "İlk ad ve Türkçe harflerle giriş");
+            Guid staffId = Access.Current!.Id;
             Assert(Access.View().Branches.All(b => b.Name == "Elazığ"), "Personel yalnız kendi şubesini görüyor");
             Deny(() => BranchMovements.Add(products[0].Id, "İnegöl", "Bar", 1, "Giriş", "test"), "Başka şubeye yazma engeli");
             Deny(() => BranchRegistry.SaveNamedBranch(null, "Yetkisiz"), "Yetkisiz şube ekleme engeli");
@@ -89,9 +111,9 @@ internal static class FeatureCheck
             BranchStock.Complete(branch, draft, "Sahte isim");
             data = InventoryStore.Load();
             var pending = data.Counts.Last();
-            Assert(pending.Status == "Onay bekliyor" && pending.Operator == "canbora" && data.Movements.Count == movements, "Sayım onay bekliyor; stok değişmedi; kişi oturumdan alındı");
+            Assert(pending.Status == "Onay bekliyor" && pending.Operator == Access.Current!.Name && data.Movements.Count == movements, "Sayım onay bekliyor; stok değişmedi; kişi oturumdan alındı");
             Deny(() => Operations.Review(pending.Id, true, ""), "Personel kendine onay veremiyor");
-            Assert(Accounts.Login("Aslıhan Erden", "123456"), "Şube müdürü giriş");
+            Assert(Accounts.Login("aslıhan", "123456"), "Şube müdürü giriş");
             Operations.Review(pending.Id, true, "Kontrol edildi");
             data = InventoryStore.Load();
             Assert(data.Counts.Single(c => c.Id == pending.Id).Status == "Onaylandı" && data.Movements.Count == movements + products.Count, "Onay stokları yalnız bir kez güncelliyor");
@@ -129,7 +151,7 @@ internal static class FeatureCheck
                 Assert(InventoryStore.Load().Movements.Count == data.Movements.Count, "Geçersiz yedek mevcut veriyi değiştirmedi");
             }
 
-            var user = Accounts.Load().Single(a => a.Username == "canbora");
+            var user = Accounts.Load().Single(a => a.EmployeeId == staffId);
             Accounts.Change(user.EmployeeId, "654321", false);
             Assert(!Accounts.Login("canbora", "654321"), "Kapalı hesap giriş yapamıyor");
             Accounts.Login("ercan", "123456");
@@ -151,6 +173,23 @@ internal static class FeatureCheck
                 Assert(sheet.Grids.Sum(g => g.DataRowCount) == ProductStore.Load().Count, "Çizelgede her ürün bir kez listeleniyor");
                 var row = (CountDraft)sheet.Grids[0].GetRow(0);
                 Assert(row.IsPreview, "Çizelge stok önizlemesi");
+                BoundColumns(f, "grid", "Code", "Name", "Category", "Unit", "ExpectedBar", "ExpectedDepot", "BarCounted", "DepotCounted", "Total", "Difference");
+                var list = f.Controls.Find("grid", true).OfType<DataGridView>().Single();
+                Assert(!list.Columns["colCode"].Visible, "Sayımda ham ürün kodu gizli");
+                f.Show(host);
+                f.Controls.Find("startButton", true).OfType<Button>().Single().PerformClick();
+                f.Controls.Find("viewButton", true).OfType<Button>().Single().PerformClick();
+                list.CurrentCell = list.Rows[0].Cells["colCounted"];
+                Assert(list.BeginEdit(false), "Sayım liste hücresi düzenlemeye açılıyor");
+                ((TextBox)list.EditingControl).Text = "7.5";
+                Assert(list.EndEdit(), "Sayım liste hücresi kesirli miktarı kabul ediyor");
+                var edited = (CountDraft)list.Rows[0].DataBoundItem;
+                var categories = f.Controls.Find("categoryInput", true).OfType<ComboBox>().Single();
+                categories.SelectedIndex = Math.Min(1, categories.Items.Count - 1);
+                categories.SelectedIndex = 0;
+                f.Controls.Find("viewButton", true).OfType<Button>().Single().PerformClick();
+                Assert(edited.BarCounted == 7.5m && sheet.Grids.Sum(g => g.DataRowCount) == products.Count,
+                    "Designer kaydı sonrası liste/çizelge/kategori geçişlerinde sayım taslağı korunuyor");
             }
 
             using (var sheet = new StockSheet())
@@ -180,6 +219,15 @@ internal static class FeatureCheck
             {
                 f.Size = new Size(1440, 900);
                 Screenshot(f, "stok-rapor-cizelgesi");
+                BoundColumns(f, "grid", "Tarih", "Ürün", "Depo", "İşlem", "Bar", "DepoMiktar", "Miktar", "Birim", "Açıklama");
+                var report = f.Controls.Find("reportInput", true).OfType<ComboBox>().Single();
+                for (int kind = 0; kind < report.Items.Count; kind++)
+                {
+                    report.SelectedIndex = kind;
+                    f.RefreshData();
+                    Assert(f.Controls.Find("grid", true).OfType<DataGridView>().Single().RowCount > 0,
+                        "Designer kaydı sonrası rapor verileri: " + report.Text);
+                }
             }
 
             using (var f = new FrmLogin())
@@ -187,7 +235,33 @@ internal static class FeatureCheck
             using (var f = new FrmDatabaseSetup())
                 Screenshot(f, "sql-baglanti");
             using (var f = new FrmProducts())
+            {
                 Screenshot(f, "urunler");
+                BoundColumns(f, "grid", "Name", "Category", "UnitDisplay", "MinimumStock");
+                Assert(f.Controls.Find("productSheet", true).Single().Dock == DockStyle.Fill, "Ürün çizelgesi kapsayıcıyı dolduruyor");
+            }
+            using (var f = new FrmStockMovements())
+            {
+                Screenshot(f, "hareketler-designer");
+                BoundColumns(f, "grid", "Tarih", "Ürün", "Depo", "İşlem", "Miktar", "Birim", "Açıklama");
+            }
+            using (var f = new FrmEmployees())
+            {
+                Screenshot(f, "personel-designer");
+                BoundColumns(f, "grid", "Name", "Role", "BranchesDisplay", "Phone", "HireDateDisplay");
+                Assert(f.Controls.Find("roleInput", true).OfType<ComboBox>().Single().Items.Count == 7, "Designer kaydı personel görevlerini koruyor");
+            }
+            using (var f = new FrmWarehouses())
+            {
+                Screenshot(f, "subeler-designer");
+                BoundColumns(f, "grid", "Name", "Managers", "People");
+                BoundColumns(f, "membersGrid", "Name", "Role", "HireDateDisplay", "Phone");
+            }
+            using (var f = new FrmSettings())
+            {
+                Screenshot(f, "ayarlar-designer");
+                BoundColumns(f, "grid", "Ayar", "Değer");
+            }
             using (var f = new FrmOperations())
             {
                 Screenshot(f, "islemler");
@@ -200,7 +274,10 @@ internal static class FeatureCheck
             }
 
             using (var f = new FrmAnalysis())
+            {
                 Screenshot(f, "tahmin");
+                BoundColumns(f, "grid", "Öncelik", "Ürün", "Depo", "Stok", "Birim", "Sınır", "Gün", "Öneri", "Tahmin", "Sipariş");
+            }
             using (var f = new FrmDashboard())
             {
                 f.CheckAllPages();

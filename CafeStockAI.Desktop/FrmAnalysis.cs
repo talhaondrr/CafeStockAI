@@ -22,10 +22,19 @@ public partial class FrmAnalysis : DevExpress.XtraEditors.XtraForm, IInventoryPa
     private List<AnalysisRow> analysisRows = [];
     private int? priorityFilter;
     private string analysisNote = "";
+    private readonly DataGridViewTextBoxColumn colÜrün = new() { DataPropertyName = "Ürün", HeaderText = "Ürün", FillWeight = 130 };
+    private readonly DataGridViewTextBoxColumn colÖneri = new() { DataPropertyName = "Öneri", HeaderText = "Öneri", FillWeight = 220 };
 
     public FrmAnalysis()
     {
         InitializeComponent();
+        grid.AutoGenerateColumns = false;
+        grid.Columns.Clear();
+        DataGridViewTextBoxColumn Column(string property, string title, float weight = 100) =>
+            new() { DataPropertyName = property, HeaderText = title, FillWeight = weight };
+        grid.Columns.AddRange(Column("Öncelik", "Öncelik", 115), colÜrün, Column("Depo", "Şube"),
+            Column("Stok", "Stok", 70), Column("Birim", "Birim", 65), Column("Sınır", "Kritik Sınır", 75),
+            Column("Gün", "Tahmini Kalan Gün", 160), colÖneri, Column("Tahmin", "7 günlük ihtiyaç"), Column("Sipariş", "Önerilen sipariş"));
         CoffeePageStyle.Apply(this, titleLabel, refreshButton);
         QuantityText.Setup(this);
         colÜrün.FillWeight = 130;

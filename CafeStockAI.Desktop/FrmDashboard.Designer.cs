@@ -1,4 +1,4 @@
-﻿namespace CafeStockAI.Desktop { partial class FrmDashboard { private System.ComponentModel.IContainer components = null; protected override void Dispose(bool disposing) { if (disposing && components != null) components.Dispose(); base.Dispose(disposing); }
+namespace CafeStockAI.Desktop { partial class FrmDashboard { private System.ComponentModel.IContainer components = null; protected override void Dispose(bool disposing) { if (disposing && components != null) components.Dispose(); base.Dispose(disposing); }
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
@@ -22,6 +22,7 @@
             btnSettings = new Button();
             btnOperations = new Button();
             sidebarNote = new Panel();
+            sidebarNoteTitle = new Label();
             sidebarNoteText = new Label();
             pnlContent = new Panel();
             overviewLayout = new TableLayoutPanel();
@@ -29,8 +30,8 @@
             quickSearch = new TextBox();
             operatorLabel = new Label();
             headingPanel = new Panel();
-            lblDashboardTitle = new Label();
             lblDashboardDescription = new Label();
+            lblDashboardTitle = new Label();
             statsLayout = new TableLayoutPanel();
             pnlTotalWarehouses = new CoffeeCard();
             lblTotalWarehousesTitle = new Label();
@@ -83,7 +84,6 @@
             colMovementType = new DataGridViewTextBoxColumn();
             colQuantity = new DataGridViewTextBoxColumn();
             colWarehouse = new DataGridViewTextBoxColumn();
-            sidebarNoteTitle = new Label();
             pnlSidebar.SuspendLayout();
             sidebarNote.SuspendLayout();
             pnlContent.SuspendLayout();
@@ -122,7 +122,6 @@
             pnlSidebar.Controls.Add(btnReports);
             pnlSidebar.Controls.Add(btnSettings);
             pnlSidebar.Controls.Add(btnOperations);
-            btnOperations.Text="Hesap • Onay • Transfer"; btnOperations.Name="btnOperations"; btnOperations.Location=new Point(16,559); btnOperations.Size=new Size(203,42); btnOperations.BackColor=Color.FromArgb(35,33,30); btnOperations.ForeColor=Color.FromArgb(239,232,222); btnOperations.FlatStyle=FlatStyle.Flat; btnOperations.FlatAppearance.BorderSize=0; btnOperations.TextAlign=ContentAlignment.MiddleLeft; btnOperations.Padding=new Padding(10,0,0,0);
             pnlSidebar.Controls.Add(sidebarNote);
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
@@ -297,6 +296,21 @@
             btnSettings.UseVisualStyleBackColor = false;
             btnSettings.Click += button2_Click;
             //
+            // btnOperations
+            //
+            btnOperations.BackColor = Color.FromArgb(35, 33, 30);
+            btnOperations.FlatAppearance.BorderSize = 0;
+            btnOperations.FlatStyle = FlatStyle.Flat;
+            btnOperations.ForeColor = Color.FromArgb(239, 232, 222);
+            btnOperations.Location = new Point(16, 559);
+            btnOperations.Name = "btnOperations";
+            btnOperations.Padding = new Padding(10, 0, 0, 0);
+            btnOperations.Size = new Size(203, 42);
+            btnOperations.TabIndex = 11;
+            btnOperations.Text = "Hesap • Onay • Transfer";
+            btnOperations.TextAlign = ContentAlignment.MiddleLeft;
+            btnOperations.UseVisualStyleBackColor = false;
+            //
             // sidebarNote
             //
             sidebarNote.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -308,6 +322,17 @@
             sidebarNote.Size = new Size(199, 145);
             sidebarNote.TabIndex = 11;
             //
+            // sidebarNoteTitle
+            //
+            sidebarNoteTitle.AutoSize = true;
+            sidebarNoteTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            sidebarNoteTitle.ForeColor = Color.FromArgb(251, 243, 230);
+            sidebarNoteTitle.Location = new Point(15, 20);
+            sidebarNoteTitle.Name = "sidebarNoteTitle";
+            sidebarNoteTitle.Size = new Size(190, 50);
+            sidebarNoteTitle.TabIndex = 0;
+            sidebarNoteTitle.Text = "Daha düzenli stok.\nDaha verimli işletme.";
+            //
             // sidebarNoteText
             //
             sidebarNoteText.AutoSize = true;
@@ -315,7 +340,7 @@
             sidebarNoteText.ForeColor = Color.FromArgb(218, 199, 175);
             sidebarNoteText.Location = new Point(15, 105);
             sidebarNoteText.Name = "sidebarNoteText";
-            sidebarNoteText.Size = new Size(140, 15);
+            sidebarNoteText.Size = new Size(146, 15);
             sidebarNoteText.TabIndex = 1;
             sidebarNoteText.Text = "Örnek hareketler: [ÖRNEK]";
             //
@@ -332,6 +357,8 @@
             //
             // overviewLayout
             //
+            overviewLayout.AutoSize = true;
+            overviewLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             overviewLayout.ColumnCount = 1;
             overviewLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             overviewLayout.Controls.Add(topBar, 0, 0);
@@ -345,15 +372,13 @@
             overviewLayout.Name = "overviewLayout";
             overviewLayout.Padding = new Padding(22, 16, 22, 20);
             overviewLayout.RowCount = 6;
-            overviewLayout.AutoSize = true;
-            overviewLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             overviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
             overviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
             overviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 122F));
             overviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 250F));
             overviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 270F));
             overviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 260F));
-            overviewLayout.Size = new Size(1188, 1000);
+            overviewLayout.Size = new Size(1188, 1066);
             overviewLayout.TabIndex = 0;
             //
             // topBar
@@ -404,28 +429,29 @@
             headingPanel.Size = new Size(1138, 58);
             headingPanel.TabIndex = 1;
             //
-            // lblDashboardTitle
-            //
-            lblDashboardTitle.AutoSize = true;
-            lblDashboardTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
-            lblDashboardTitle.ForeColor = Color.FromArgb(56, 43, 31);
-            lblDashboardTitle.Dock = DockStyle.Top;
-            lblDashboardTitle.Height = 36;
-            lblDashboardTitle.Name = "lblDashboardTitle";
-            lblDashboardTitle.Size = new Size(322, 38);
-            lblDashboardTitle.TabIndex = 0;
-            lblDashboardTitle.Text = "İşletmenize genel bakış";
-            //
             // lblDashboardDescription
             //
             lblDashboardDescription.AutoSize = true;
+            lblDashboardDescription.Dock = DockStyle.Top;
             lblDashboardDescription.Font = new Font("Segoe UI", 10F);
             lblDashboardDescription.ForeColor = Color.FromArgb(130, 111, 91);
-            lblDashboardDescription.Dock = DockStyle.Top;
+            lblDashboardDescription.Location = new Point(0, 38);
             lblDashboardDescription.Name = "lblDashboardDescription";
             lblDashboardDescription.Size = new Size(367, 19);
             lblDashboardDescription.TabIndex = 1;
             lblDashboardDescription.Text = "Şubelerinizin, sayımlarınızın ve stoklarınızın güncel durumu.";
+            //
+            // lblDashboardTitle
+            //
+            lblDashboardTitle.AutoSize = true;
+            lblDashboardTitle.Dock = DockStyle.Top;
+            lblDashboardTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+            lblDashboardTitle.ForeColor = Color.FromArgb(56, 43, 31);
+            lblDashboardTitle.Location = new Point(0, 0);
+            lblDashboardTitle.Name = "lblDashboardTitle";
+            lblDashboardTitle.Size = new Size(322, 38);
+            lblDashboardTitle.TabIndex = 0;
+            lblDashboardTitle.Text = "İşletmenize genel bakış";
             //
             // statsLayout
             //
@@ -442,7 +468,7 @@
             statsLayout.Location = new Point(25, 147);
             statsLayout.Name = "statsLayout";
             statsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            statsLayout.Size = new Size(1138, 112);
+            statsLayout.Size = new Size(1138, 116);
             statsLayout.TabIndex = 2;
             //
             // pnlTotalWarehouses
@@ -457,7 +483,7 @@
             pnlTotalWarehouses.Margin = new Padding(6);
             pnlTotalWarehouses.Name = "pnlTotalWarehouses";
             pnlTotalWarehouses.Padding = new Padding(18);
-            pnlTotalWarehouses.Size = new Size(272, 100);
+            pnlTotalWarehouses.Size = new Size(272, 104);
             pnlTotalWarehouses.TabIndex = 0;
             //
             // lblTotalWarehousesTitle
@@ -516,7 +542,7 @@
             pnlTotalProducts.Margin = new Padding(6);
             pnlTotalProducts.Name = "pnlTotalProducts";
             pnlTotalProducts.Padding = new Padding(18);
-            pnlTotalProducts.Size = new Size(272, 100);
+            pnlTotalProducts.Size = new Size(272, 104);
             pnlTotalProducts.TabIndex = 1;
             //
             // lblTotalProductsTitle
@@ -575,7 +601,7 @@
             pnlTodayMovements.Margin = new Padding(6);
             pnlTodayMovements.Name = "pnlTodayMovements";
             pnlTodayMovements.Padding = new Padding(18);
-            pnlTodayMovements.Size = new Size(272, 100);
+            pnlTodayMovements.Size = new Size(272, 104);
             pnlTodayMovements.TabIndex = 2;
             //
             // lblTodayMovementsTitle
@@ -634,7 +660,7 @@
             pnlCriticalStock.Margin = new Padding(6);
             pnlCriticalStock.Name = "pnlCriticalStock";
             pnlCriticalStock.Padding = new Padding(18);
-            pnlCriticalStock.Size = new Size(274, 100);
+            pnlCriticalStock.Size = new Size(274, 104);
             pnlCriticalStock.TabIndex = 3;
             //
             // lblCriticalStockTitle
@@ -689,7 +715,7 @@
             middleLayout.Controls.Add(warehouseCard, 0, 0);
             middleLayout.Controls.Add(chartCard, 1, 0);
             middleLayout.Dock = DockStyle.Fill;
-            middleLayout.Location = new Point(25, 265);
+            middleLayout.Location = new Point(25, 269);
             middleLayout.Name = "middleLayout";
             middleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             middleLayout.Size = new Size(1138, 244);
@@ -740,7 +766,7 @@
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(255, 253, 249);
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(52, 44, 36);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(40, 40, 40);
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(234, 219, 199);
             dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(62, 43, 28);
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
@@ -823,10 +849,10 @@
             lowerLayout.Controls.Add(criticalCard, 0, 0);
             lowerLayout.Controls.Add(insightCard, 1, 0);
             lowerLayout.Dock = DockStyle.Fill;
-            lowerLayout.Location = new Point(25, 515);
+            lowerLayout.Location = new Point(25, 519);
             lowerLayout.Name = "lowerLayout";
             lowerLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            lowerLayout.Size = new Size(1138, 224);
+            lowerLayout.Size = new Size(1138, 264);
             lowerLayout.TabIndex = 4;
             //
             // criticalCard
@@ -839,7 +865,7 @@
             criticalCard.Margin = new Padding(6);
             criticalCard.Name = "criticalCard";
             criticalCard.Padding = new Padding(18);
-            criticalCard.Size = new Size(557, 212);
+            criticalCard.Size = new Size(557, 252);
             criticalCard.TabIndex = 0;
             //
             // criticalTitle
@@ -874,7 +900,7 @@
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = Color.FromArgb(255, 253, 249);
             dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle5.ForeColor = Color.FromArgb(52, 44, 36);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(40, 40, 40);
             dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(234, 219, 199);
             dataGridViewCellStyle5.SelectionForeColor = Color.FromArgb(62, 43, 28);
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
@@ -889,7 +915,7 @@
             criticalGrid.RowHeadersVisible = false;
             criticalGrid.RowTemplate.Height = 60;
             criticalGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            criticalGrid.Size = new Size(521, 176);
+            criticalGrid.Size = new Size(521, 216);
             criticalGrid.TabIndex = 1;
             //
             // criticalImage
@@ -939,7 +965,7 @@
             insightCard.Margin = new Padding(6);
             insightCard.Name = "insightCard";
             insightCard.Padding = new Padding(18);
-            insightCard.Size = new Size(557, 212);
+            insightCard.Size = new Size(557, 252);
             insightCard.TabIndex = 1;
             //
             // insightTitle
@@ -961,7 +987,7 @@
             insightText.Location = new Point(18, 18);
             insightText.Name = "insightText";
             insightText.Padding = new Padding(0, 8, 0, 0);
-            insightText.Size = new Size(521, 176);
+            insightText.Size = new Size(521, 216);
             insightText.TabIndex = 1;
             insightText.Text = "Kayıtlarınızı ekledikçe stok önerileri burada görünecek.";
             //
@@ -971,11 +997,11 @@
             pnlRecentMovements.Controls.Add(lblRecentMovementsTitle);
             pnlRecentMovements.Controls.Add(dgvRecentMovements);
             pnlRecentMovements.Dock = DockStyle.Fill;
-            pnlRecentMovements.Location = new Point(28, 748);
+            pnlRecentMovements.Location = new Point(28, 792);
             pnlRecentMovements.Margin = new Padding(6);
             pnlRecentMovements.Name = "pnlRecentMovements";
             pnlRecentMovements.Padding = new Padding(18);
-            pnlRecentMovements.Size = new Size(1132, 208);
+            pnlRecentMovements.Size = new Size(1132, 248);
             pnlRecentMovements.TabIndex = 5;
             //
             // lblRecentMovementsTitle
@@ -1010,7 +1036,7 @@
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = Color.FromArgb(255, 253, 249);
             dataGridViewCellStyle7.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle7.ForeColor = Color.FromArgb(52, 44, 36);
+            dataGridViewCellStyle7.ForeColor = Color.FromArgb(40, 40, 40);
             dataGridViewCellStyle7.SelectionBackColor = Color.FromArgb(234, 219, 199);
             dataGridViewCellStyle7.SelectionForeColor = Color.FromArgb(62, 43, 28);
             dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
@@ -1025,7 +1051,7 @@
             dgvRecentMovements.RowHeadersVisible = false;
             dgvRecentMovements.RowTemplate.Height = 35;
             dgvRecentMovements.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRecentMovements.Size = new Size(1096, 172);
+            dgvRecentMovements.Size = new Size(1096, 212);
             dgvRecentMovements.TabIndex = 1;
             //
             // colDate
@@ -1058,22 +1084,12 @@
             colWarehouse.Name = "colWarehouse";
             colWarehouse.ReadOnly = true;
             //
-            // sidebarNoteTitle
-            //
-            sidebarNoteTitle.AutoSize = true;
-            sidebarNoteTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            sidebarNoteTitle.ForeColor = Color.FromArgb(251, 243, 230);
-            sidebarNoteTitle.Location = new Point(15, 20);
-            sidebarNoteTitle.Name = "sidebarNoteTitle";
-            sidebarNoteTitle.Size = new Size(190, 50);
-            sidebarNoteTitle.TabIndex = 0;
-            sidebarNoteTitle.Text = "Daha düzenli stok.\nDaha verimli işletme.";
-            //
             // FrmDashboard
             //
+            AccessibleName = "Yönetim paneli";
+            Appearance.Options.UseFont = true;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(247, 243, 237);
             ClientSize = new Size(1440, 960);
             Controls.Add(pnlContent);
             Controls.Add(pnlSidebar);
@@ -1088,6 +1104,7 @@
             sidebarNote.ResumeLayout(false);
             sidebarNote.PerformLayout();
             pnlContent.ResumeLayout(false);
+            pnlContent.PerformLayout();
             overviewLayout.ResumeLayout(false);
             topBar.ResumeLayout(false);
             topBar.PerformLayout();

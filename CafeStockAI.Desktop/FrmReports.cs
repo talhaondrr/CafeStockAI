@@ -19,6 +19,22 @@ public partial class FrmReports : DevExpress.XtraEditors.XtraForm, IInventoryPag
     public FrmReports()
     {
         InitializeComponent();
+        contentHost.Dock = sheet.Dock = DockStyle.Fill;
+        sheet.BringToFront();
+        viewButton.BackColor = Color.FromArgb(112, 74, 45);
+        viewButton.ForeColor = Color.White;
+        viewButton.FlatStyle = FlatStyle.Flat;
+        grid.AutoGenerateColumns = false;
+        foreach (var (column, property, title) in new[]
+        {
+            (colTarih, "Tarih", "Tarih"), (colUrun, "Ürün", "Ürün"), (colSube, "Depo", "Şube / alan"),
+            (colIslem, "İşlem", "İşlem"), (colBar, "Bar", "Bar"), (colDepotQuantity, "DepoMiktar", "Depo"),
+            (colMiktar, "Miktar", "Miktar"), (colBirim, "Birim", "Birim"), (colAciklama, "Açıklama", "Açıklama")
+        })
+        {
+            column.DataPropertyName = property;
+            column.HeaderText = title;
+        }
         CoffeePageStyle.Apply(this, titleLabel, exportButton);
         layout.RowStyles[3].Height = LogicalToDeviceUnits(60);
         foreach (var button in actions.Controls.OfType<Button>())
